@@ -37,6 +37,19 @@ app.post('/api/convert', upload.single('file'), async (req, res) => {
   }
 });
 
+// Generar presentación desde plantilla. Devolverá { title, slides: [{ title, html, notes }] }.
+const TEMPLATES = JSON.parse(await fs.readFile(new URL('./src/templates/slides.json', import.meta.url), 'utf8'));
+app.post('/api/generate', express.json({ limit: '50kb' }), async (req, res) => {
+  const { templateId, topic, audience, minutes, slides } = req.body || {};
+  const t = TEMPLATES.find((x) => x.id === templateId);
+  if (!t) return res.status(404).json({ error: 'Plantilla no encontrada' });
+  if (!topic?.trim()) return res.status(400).json({ error: 'Falta el tema' });
+  const prompt = `${t.prompt}\n\n---\nTema: ${String(topic).slice(0, 4000)}\nAudiencia: ${String(audience || 'general').slice(0, 300)}\nDuración: ${+minutes || 10} min · ${+slides || 10} diapositivas.\nIncluye notas del orador por diapositiva para leer en el teleprompter.`;
+  // ponytail: sin proveedor de IA todavía; aquí irá la llamada (prompt + t.template) cuando se añada la API key.
+  if (!process.env.AI_API_KEY) return res.status(501).json({ error: 'La generación con IA aún no está activada.', prompt });
+  res.status(501).json({ error: 'Proveedor de IA sin implementar.' });
+});
+
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 // Config pública del cliente (la anon key de Supabase es pública; la seguridad la da RLS).
 app.get('/api/config', (_req, res) => res.json({ supabaseUrl: process.env.SUPABASE_URL || null, supabaseAnonKey: process.env.SUPABASE_ANON_KEY || null }));

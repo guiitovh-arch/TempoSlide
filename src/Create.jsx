@@ -1,0 +1,61 @@
+// Crear presentación desde una plantilla: el usuario elige plantilla + escribe el encargo;
+// el servidor arma el prompt final (plantilla.prompt + encargo) y lo pasa al proveedor de IA (/api/generate).
+// Catálogo: src/templates/slides.json → [{ id, title, category, description, prompt, template, preview? }]
+//   prompt   = instrucciones de la plantilla (texto tal cual lo da la fuente)
+//   template = HTML/CSS de la plantilla (o referencia a su archivo)
+//   preview  = URL de una miniatura (opcional)
+import { useState } from 'react';
+import { Wand2 } from 'lucide-react';
+import { AppNav } from './Dashboard.jsx';
+import TEMPLATES from './templates/slides.json';
+
+export default function Create() {
+  const [pick, setPick] = useState(null);
+  const [brief, setBrief] = useState({ topic: '', audience: '', minutes: 10, slides: 10 });
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const set = (k) => (e) => setBrief({ ...brief, [k]: e.target.value });
+  const generate = async (e) => {
+    e.preventDefault();
+    setBusy(true); setMsg('');
+    try {
+      const r = await fetch('/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ templateId: pick.id, ...brief }) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(out.error || `Error ${r.status}`);
+      setMsg('Generada.'); // ponytail: al conectar la API, convertir out.slides en deck (PDF + notas) con createDeck
+    } catch (err) { setMsg(err.message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="app">
+      <AppNav />
+      <main className="wrap">
+        <span className="eyebrow">Crear presentación</span>
+        <h1>Empieza desde una plantilla</h1>
+        <p className="muted">Elige un estilo, cuéntanos de qué va tu charla y generamos las diapositivas con sus notas para el teleprompter.</p>
+        {TEMPLATES.length === 0 ? <p className="card muted">Aún no hay plantillas cargadas.</p> : (
+          <div className="tpl-grid">
+            {TEMPLATES.map((t) => (
+              <button key={t.id} className={`tpl card ${pick?.id === t.id ? 'on' : ''}`} onClick={() => setPick(t)} aria-pressed={pick?.id === t.id}>
+                {t.preview ? <img src={t.preview} alt="" loading="lazy" /> : <span className="tpl-ph"><Wand2 size={22} /></span>}
+                <b>{t.title}</b>
+                {t.description && <small className="muted">{t.description}</small>}
+              </button>
+            ))}
+          </div>
+        )}
+        {pick && (
+          <form className="card tpl-form" onSubmit={generate}>
+            <h3>{pick.title}</h3>
+            <label>¿De qué trata tu presentación?<textarea className="text-input" rows={4} required value={brief.topic} onChange={set('topic')} placeholder="Ej.: Defensa de mi TFM sobre energías renovables en zonas rurales" /></label>
+            <label>¿Para quién?<input className="text-input" value={brief.audience} onChange={set('audience')} placeholder="Tribunal académico, clientes, clase…" /></label>
+            <div className="row">
+              <label>Minutos<input className="text-input" type="number" min="1" max="120" value={brief.minutes} onChange={set('minutes')} /></label>
+              <label>Diapositivas<input className="text-input" type="number" min="1" max="40" value={brief.slides} onChange={set('slides')} /></label>
+            </div>
+            <div className="row"><button className="btn primary" disabled={busy}><Wand2 size={16} /> {busy ? 'Generando…' : 'Generar presentación'}</button>{msg && <span className="small">{msg}</span>}</div>
+          </form>
+        )}
+      </main>
+    </div>
+  );
+}

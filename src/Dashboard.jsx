@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, ChevronDown } from 'lucide-react';
+import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, ChevronDown, Wand2 } from 'lucide-react';
 import { fmt, markedTimes } from './lib.js';
 import { listDecks, listLocalDecks, createDeck, updateDeck, importLocalDecks, clearPdfCache, retryPendingAudio, pendingAudioCount } from './store.js';
 import { supabase, useAuth, userName, userPrefs, PLAN } from './supabase.js';
@@ -43,7 +43,7 @@ function UserMenu() {
 }
 
 const link = ([to, t, I]) => <NavLink key={to} to={to} end={to === '/app'}><I size={16} /> {t}</NavLink>;
-const MAIN_LINKS = [['/app', 'Inicio', Home], ['/app/analizador', 'Analizador', Gauge], ['/app/presentaciones', 'Presentaciones', FolderOpen], ['/app/ensayos', 'Ensayos', History]];
+const MAIN_LINKS = [['/app', 'Inicio', Home], ['/app/analizador', 'Analizador', Gauge], ['/app/presentaciones', 'Presentaciones', FolderOpen], ['/app/crear', 'Crear', Wand2], ['/app/ensayos', 'Ensayos', History]];
 const ORG_LINKS = [['/app/eventos', 'Eventos', CalendarDays], ['/app/organizador', 'Organizador', CalendarRange], ['/app/ponentes', 'Ponentes', Users], ['/app/posters', 'Pósteres', LayoutGrid]];
 
 // «Organizar ▾»: desplegable por debajo de 1280 px; se abre con clic o teclado y se cierra con Esc o al salir.

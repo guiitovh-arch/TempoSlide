@@ -33,7 +33,11 @@ export default function Present() {
   const [, tick] = useState(0);
   const [black, setBlack] = useState(false);
   const [prompter, setPrompter] = useState(q.get('prompter') === '1');
-  const [pBig, setPBig] = useState(false);
+  // Reparto diapositiva/teleprompter (fracción de la diapositiva). Se arrastra en escritorio y se recuerda.
+  const [pSplit, setPSplitRaw] = useState(() => { try { return +localStorage.getItem('ts-psplit') || 0.47; } catch { return 0.47; } });
+  const setPSplit = (v) => { const x = Math.min(0.85, Math.max(0.15, v)); setPSplitRaw(x); try { localStorage.setItem('ts-psplit', x); } catch {} };
+  const pBig = pSplit < 0.42;
+  const stageEl = useRef(null);
   const [pAuto, setPAuto] = useState(true);
   const [pSpeed, setPSpeed] = useState(30);
   const [pSize, setPSize] = useState(() => (window.innerWidth < 760 ? 26 : 34));
@@ -309,7 +313,7 @@ export default function Present() {
       )}
 
       <div className={`p-main ${prompter ? 'with-prompter' : ''} ${prompter && pBig ? 'prompter-big' : ''}`}>
-        <section className="p-stage">
+        <section className="p-stage" ref={stageEl} style={{ '--split': pSplit }}>
           <div className="p-slide-box"
             onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
             onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (touch.current ?? 0); if (state !== 'ready' && Math.abs(dx) > 50) go(page + (dx < 0 ? 1 : -1)); touch.current = null; }}>
@@ -328,6 +332,14 @@ export default function Present() {
             )}
           </div>
           {prompter && (
+            <div className="p-split" role="separator" aria-orientation="horizontal" aria-label="Tamaño de la diapositiva y del teleprompter" aria-valuenow={Math.round(pSplit * 100)} aria-valuemin={15} aria-valuemax={85} tabIndex={0}
+              title="Arrastra para repartir el espacio"
+              onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+              onPointerMove={(e) => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) return; const r = stageEl.current.getBoundingClientRect(); setPSplit((e.clientY - r.top) / r.height); }}
+              onDoubleClick={() => setPSplit(0.47)}
+              onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); setPSplit(pSplit + (e.key === 'ArrowUp' ? -0.05 : 0.05)); } }} />
+          )}
+          {prompter && (
             <div className="prompter">
               <button className={`btn glass icon prompter-gear ${pSettings ? 'on' : ''}`} onClick={() => setPSettings(!pSettings)} aria-label="Ajustes del teleprompter" aria-expanded={pSettings}><SlidersHorizontal size={16} /></button>
               <div className={`prompter-bar ${pSettings ? 'open' : ''}`}>
@@ -335,7 +347,7 @@ export default function Present() {
                 {!pAuto && <label className="inline">Velocidad<input type="range" min="5" max="120" value={pSpeed} onChange={(e) => setPSpeed(+e.target.value)} /></label>}
                 <label className="inline">Tamaño<input type="range" min="18" max="72" value={pSize} onChange={(e) => setPSize(+e.target.value)} /></label>
                 <label className="inline"><input type="checkbox" checked={pMirror} onChange={(e) => setPMirror(e.target.checked)} /> Espejo</label>
-                <button className="btn glass small" onClick={() => setPBig(!pBig)}>{pBig ? '↙ Reducir' : '↗ Ampliar'}</button>
+                <button className="btn glass small" onClick={() => setPSplit(pBig ? 0.47 : 0.3)}>{pBig ? '↙ Reducir' : '↗ Ampliar'}</button>
               </div>
               <div ref={prompterEl} className="prompter-text" style={{ fontSize: pSize, transform: pMirror ? 'scaleX(-1)' : undefined }}>
                 <div className="prompter-pad" />

@@ -1,7 +1,7 @@
 // Mi cuenta: identidad, plan, estadísticas, preferencias, seguridad y datos.
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { supabase, useAuth, userName, userAvatar, userProvider, userPrefs, PLAN } from './supabase.js';
+import { supabase, useAuth, userName, userAvatar, userBio, userProvider, userPrefs, PLAN } from './supabase.js';
 import { listDecks, exportData, deleteAccount, audioUsage, AUDIO_QUOTA } from './store.js';
 import { fmt, rehearsalStats } from './lib.js';
 import { AppNav } from './Dashboard.jsx';
@@ -18,27 +18,71 @@ export function Avatar({ user, size = 38 }) {
 const sb = () => supabase();
 const updateUser = async (attrs) => { const { error } = await (await sb()).auth.updateUser(attrs); if (error) throw error; };
 
+// Recorta al centro y reduce a 256×256 JPEG (≈20 KB) antes de subir.
+async function squareJpeg(file, size = 256) {
+  const img = await createImageBitmap(file);
+  const s = Math.min(img.width, img.height);
+  const c = Object.assign(document.createElement('canvas'), { width: size, height: size });
+  c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+}
+
 function Identity({ user }) {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(userName(user));
+  const [bio, setBio] = useState(userBio(user));
   const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
   const save = async (e) => {
     e.preventDefault();
-    try { await updateUser({ data: { full_name: name.trim() } }); setEditing(false); setMsg(''); } catch (err) { setMsg(err.message); }
+    try { await updateUser({ data: { full_name: name.trim(), bio: bio.trim() } }); setEditing(false); setMsg(''); } catch (err) { setMsg(err.message); }
+  };
+  const setPhoto = async (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return setMsg('Elige una imagen (JPG, PNG o WebP).');
+    setBusy(true); setMsg('');
+    try {
+      const client = await sb();
+      const path = `${user.id}/avatar.jpg`;
+      const { error } = await client.storage.from('avatars').upload(path, await squareJpeg(file), { upsert: true, contentType: 'image/jpeg' });
+      if (error) throw error;
+      const url = client.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+      await updateUser({ data: { custom_avatar: `${url}?v=${Date.now()}` } });
+    } catch (err) { setMsg(/bucket/i.test(err.message) ? 'Falta activar las fotos de perfil en el servidor (supabase/004_perfil.sql).' : err.message); }
+    finally { setBusy(false); }
+  };
+  const removePhoto = async () => {
+    setBusy(true);
+    try { await updateUser({ data: { custom_avatar: null } }); await (await sb()).storage.from('avatars').remove([`${user.id}/avatar.jpg`]); }
+    catch (err) { setMsg(err.message); } finally { setBusy(false); }
   };
   const since = new Date(user.created_at).toLocaleDateString('es', { month: 'long', year: 'numeric' });
   return (
     <section className="card acc-identity">
-      <Avatar user={user} size={72} />
+      <div className="acc-photo">
+        <label className="acc-photo-btn" title="Cambiar foto" aria-busy={busy}>
+          <Avatar key={userAvatar(user)} user={user} size={72} />
+          <span className="acc-photo-edit">{busy ? '…' : '📷'}</span>
+          <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => { setPhoto(e.target.files[0]); e.target.value = ''; }} aria-label="Cambiar foto de perfil" />
+        </label>
+        {user.user_metadata?.custom_avatar && <button className="link-btn small" onClick={removePhoto} disabled={busy}>Quitar foto</button>}
+      </div>
       <div className="grow">
         {editing ? (
-          <form onSubmit={save} className="row">
-            <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} required autoFocus />
-            <button className="btn primary small">Guardar</button>
-            <button type="button" className="btn ghost small" onClick={() => { setEditing(false); setName(userName(user)); }}>Cancelar</button>
+          <form onSubmit={save} className="acc-edit">
+            <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} required autoFocus aria-label="Nombre" />
+            <textarea className="text-input" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} rows={3} placeholder="Una línea sobre ti: qué estudias, a qué te dedicas…" aria-label="Descripción" />
+            <div className="row">
+              <button className="btn primary small">Guardar</button>
+              <button type="button" className="btn ghost small" onClick={() => { setEditing(false); setName(userName(user)); setBio(userBio(user)); }}>Cancelar</button>
+              <small className="muted">{bio.length}/280</small>
+            </div>
           </form>
         ) : (
-          <h2 className="acc-name">{userName(user)} <button className="icon-btn" onClick={() => setEditing(true)} aria-label="Editar nombre" title="Editar nombre">✎</button></h2>
+          <>
+            <h2 className="acc-name">{userName(user)} <button className="icon-btn" onClick={() => setEditing(true)} aria-label="Editar perfil" title="Editar nombre y descripción">✎</button></h2>
+            {userBio(user) ? <p className="acc-bio">{userBio(user)}</p> : <button className="link-btn small" onClick={() => setEditing(true)}>+ Añadir una descripción</button>}
+          </>
         )}
         {msg && <p className="err small">{msg}</p>}
         <p className="muted">{user.email}</p>

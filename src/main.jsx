@@ -12,6 +12,7 @@ import { Rehearsals, Timer, Plans } from './Pages.jsx';
 import Universities from './Universities.jsx';
 import Analyzer from './Analyzer.jsx';
 import Library from './Library.jsx';
+import Create from './Create.jsx';
 import { Events, EventDetail, SpeakersPage, PostersPage } from './Org.jsx';
 import Organizer from './Organizer.jsx';
 import { JoinPage } from './Group.jsx';
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/app/ensayos" element={<Rehearsals />} />
       <Route path="/app/analizador" element={<Analyzer />} />
       <Route path="/app/presentaciones" element={<Library />} />
+      <Route path="/app/crear" element={<Create />} />
       <Route path="/app/eventos" element={<Events />} />
       <Route path="/app/eventos/:id" element={<EventDetail />} />
       <Route path="/app/organizador" element={<Organizer />} />

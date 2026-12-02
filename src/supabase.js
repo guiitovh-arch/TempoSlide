@@ -31,7 +31,9 @@ export function useAuth() {
 }
 
 export const userName = (u) => u?.user_metadata?.full_name || u?.user_metadata?.name || u?.email?.split('@')[0] || '';
-export const userAvatar = (u) => u?.user_metadata?.avatar_url || u?.user_metadata?.picture || null;
+// custom_avatar: la subida por el usuario (Google reescribe avatar_url en cada inicio de sesión).
+export const userAvatar = (u) => u?.user_metadata?.custom_avatar || u?.user_metadata?.avatar_url || u?.user_metadata?.picture || null;
+export const userBio = (u) => u?.user_metadata?.bio || '';
 export const userProvider = (u) => u?.app_metadata?.provider || 'email'; // 'google' | 'email'
 export const userPrefs = (u) => ({ defaultMinutes: 10, ...(u?.user_metadata?.prefs || {}) });
 
