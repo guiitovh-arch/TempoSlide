@@ -4,11 +4,18 @@
 //   title/description/category en español para la interfaz; *_en y prompt tal cual vienen de la fuente.
 //   template/preview → archivos estáticos en public/templates/<id>/ (con su LICENSE cuando la trae).
 import { useEffect, useRef, useState } from 'react';
-import { Wand2, ExternalLink } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Wand2, ExternalLink, Users } from 'lucide-react';
+import { useAuth } from './supabase.js';
+import { listDrafts, createDraft } from './store.js';
 import { AppNav } from './Dashboard.jsx';
 import TEMPLATES from './templates/slides.json';
 
 export default function Create() {
+  const auth = useAuth();
+  const nav = useNavigate();
+  const [drafts, setDrafts] = useState([]);
+  useEffect(() => { if (auth.user) listDrafts().then(setDrafts).catch(() => {}); }, [auth.user?.id]);
   const [pick, setPick] = useState(null);
   const [cat, setCat] = useState('');
   const form = useRef(null);
@@ -19,6 +26,12 @@ export default function Create() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const set = (k) => (e) => setBrief({ ...brief, [k]: e.target.value });
+  const group = async () => {
+    if (!auth.user) return nav('/login');
+    setBusy(true); setMsg('');
+    try { nav(`/app/crear/${await createDraft({ title: brief.topic.trim().slice(0, 120) || pick.title, minutes: brief.minutes, templateId: pick.id, topic: brief.topic.trim(), audience: brief.audience.trim(), tone: '' })}`); }
+    catch (err) { setMsg(err.message); setBusy(false); }
+  };
   const generate = async (e) => {
     e.preventDefault();
     setBusy(true); setMsg('');
@@ -35,7 +48,13 @@ export default function Create() {
       <main className="wrap">
         <span className="eyebrow">Crear presentación</span>
         <h1>Empieza desde una plantilla</h1>
-        <p className="muted">Elige un estilo, cuéntanos de qué va tu charla y generamos las diapositivas con sus notas para el teleprompter.</p>
+        <p className="muted">Elige un estilo, cuéntanos de qué va tu charla y generamos las diapositivas con sus notas para el teleprompter. ¿Es un trabajo en grupo? Crea la presentación en grupo y cada uno añade su parte con el mismo estilo.</p>
+        {drafts.length > 0 && (
+          <div className="card drafts">
+            <h3><Users size={16} /> Presentaciones en grupo en marcha</h3>
+            <ul>{drafts.map((d) => <li key={d.id}><Link to={`/app/crear/${d.id}`}>{d.title}</Link> <small className="muted">{d.members.length} miembro{d.members.length === 1 ? '' : 's'} · {d._rows.length} aporte{d._rows.length === 1 ? '' : 's'}{d.isOwner ? ' · organizas tú' : ''}</small></li>)}</ul>
+          </div>
+        )}
         {TEMPLATES.length === 0 ? <p className="card muted">Aún no hay plantillas cargadas.</p> : (
           <>
           <div className="row tags tpl-cats">
@@ -63,7 +82,8 @@ export default function Create() {
               <label>Minutos<input className="text-input" type="number" min="1" max="120" value={brief.minutes} onChange={set('minutes')} /></label>
               <label>Diapositivas<input className="text-input" type="number" min="1" max="40" value={brief.slides} onChange={set('slides')} /></label>
             </div>
-            <div className="row"><button className="btn primary" disabled={busy}><Wand2 size={16} /> {busy ? 'Generando…' : 'Generar presentación'}</button>{msg && <span className="small">{msg}</span>}</div>
+            <div className="row"><button className="btn primary" disabled={busy}><Wand2 size={16} /> {busy ? 'Un momento…' : 'Generar presentación'}</button>
+              <button type="button" className="btn ghost" disabled={busy} onClick={group} title="Invita a tu grupo: cada uno añade sus diapositivas y todas salen con esta plantilla"><Users size={16} /> Crear en grupo</button>{msg && <span className="small">{msg}</span>}</div>
           </form>
         )}
       </main>

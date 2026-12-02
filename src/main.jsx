@@ -13,6 +13,7 @@ import Universities from './Universities.jsx';
 import Analyzer from './Analyzer.jsx';
 import Library from './Library.jsx';
 import Create from './Create.jsx';
+import Draft from './Draft.jsx';
 import { Events, EventDetail, SpeakersPage, PostersPage } from './Org.jsx';
 import Organizer from './Organizer.jsx';
 import { JoinPage } from './Group.jsx';
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/app/analizador" element={<Analyzer />} />
       <Route path="/app/presentaciones" element={<Library />} />
       <Route path="/app/crear" element={<Create />} />
+      <Route path="/app/crear/:id" element={<Draft />} />
       <Route path="/app/eventos" element={<Events />} />
       <Route path="/app/eventos/:id" element={<EventDetail />} />
       <Route path="/app/organizador" element={<Organizer />} />

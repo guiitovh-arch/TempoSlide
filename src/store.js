@@ -33,7 +33,7 @@ const remote = async () => { const user = await currentUser(); return user ? { s
 const pdfPath = (ownerId, id) => `${ownerId}/${id}.pdf`;
 const AUDIO = 'rehearsal-audio';
 
-const META = ['title', 'fileName', 'createdAt', 'targetMinutes', 'folder', 'tags', 'context', 'guessMinutes', 'slideCount', 'timesFromNotes'];
+const META = ['title', 'fileName', 'createdAt', 'targetMinutes', 'folder', 'tags', 'context', 'guessMinutes', 'slideCount', 'timesFromNotes', 'draft'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
 const ARRAYS = { notes: 'notes', plan: 'plan_seconds', types: 'type', skipped: 'omitted', presenterOf: 'presenter_id' };
 const slideCountOf = (d) => Math.max(d.slideCount || 0, ...Object.keys(ARRAYS).map((k) => d[k]?.length || 0));
@@ -73,7 +73,7 @@ export const listLocalDecks = async () => ((await tx('decks', 'readonly', (s) =>
 export async function listDecks() {
   const r = await remote();
   if (!r) return listLocalDecks();
-  const ids = must(await r.sb.from('decks').select('id')).map((x) => x.id);
+  const ids = must(await r.sb.from('decks').select('id').is('data->draft', null)).map((x) => x.id);
   return (await loadMany(r, ids)).sort(byDate);
 }
 
@@ -229,6 +229,42 @@ export async function replaceDeckFile(id, { pdf, notes, hasNotes, main }) {
   await savePdf(id, pdf, d.ownerId);
   return updateDeck(id, { fileName: main.name, slideCount: null, ...(hasNotes && { notes }) });
 }
+
+// ─── Borradores en grupo (crear entre varios desde una plantilla) ────────────
+// Ver supabase/005_borradores.sql. Necesitan cuenta: no existen en el modo invitado.
+export async function listDrafts() {
+  const r = await remote();
+  if (!r) return [];
+  const ids = must(await r.sb.from('decks').select('id').not('data->draft', 'is', null)).map((x) => x.id);
+  return (await loadMany(r, ids)).sort(byDate);
+}
+
+export async function createDraft({ title, minutes, ...draft }) {
+  const r = await remote();
+  if (!r) throw new Error('Inicia sesión para crear una presentación en grupo.');
+  const id = crypto.randomUUID();
+  must(await r.sb.from('decks').insert({ id, user_id: r.user.id, data: { title, createdAt: new Date().toISOString(), targetMinutes: +minutes || 10, draft } }));
+  return id;
+}
+
+// Añade un aporte de `me` (crea su presentador si aún no tiene). idx = siguiente libre; reintenta si otro miembro se adelanta.
+export async function addPart(deck, me, name, { notes, seconds }) {
+  const r = await remote();
+  let pid = deck.presenters.find((p) => p.user_id === me)?.id;
+  if (!pid) pid = must(await r.sb.from('deck_presenters').insert({ deck_id: deck.id, name, user_id: me }).select('id').single()).id;
+  for (let k = 0; k < 5; k++) {
+    const idx = must(await r.sb.from('slides').select('idx').eq('deck_id', deck.id)).reduce((a, x) => Math.max(a, x.idx + 1), 0);
+    const { error } = await r.sb.from('slides').insert({ deck_id: deck.id, idx, notes, plan_seconds: seconds, presenter_id: pid });
+    if (!error) return;
+    if (error.code !== '23505') throw new Error(error.message);
+  }
+  throw new Error('Mucha gente añadiendo a la vez. Inténtalo de nuevo.');
+}
+export async function updatePart(deckId, idx, patch) {
+  const r = await remote();
+  if (!must(await r.sb.from('slides').update(patch).eq('deck_id', deckId).eq('idx', idx).select('idx')).length) throw new Error('No puedes editar el aporte de otra persona.');
+}
+export const deletePart = async (deckId, idx) => must(await (await supabase()).from('slides').delete().eq('deck_id', deckId).eq('idx', idx));
 
 // ─── Grupos: miembros, invitaciones y presentadores ──────────────────────────
 export async function createInvite(deckId) {

@@ -40,7 +40,7 @@ export default function Deck() {
   const auth = useAuth();
   const me = auth.user?.id;
 
-  const reload = () => getDeck(id).then((d) => (d ? setDeck(d) : nav('/app')));
+  const reload = () => getDeck(id).then((d) => (!d ? nav('/app') : d.draft ? nav(`/app/crear/${id}`, { replace: true }) : setDeck(d))); // borrador en grupo: aún sin PDF
   useEffect(() => { reload(); }, [id]);
   // Cambios de otros miembros en vivo; si tocan la nota que estás editando, avisamos (gana el último guardado).
   useEffect(() => {

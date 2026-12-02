@@ -39,19 +39,25 @@ app.post('/api/convert', upload.single('file'), async (req, res) => {
 
 // Generar presentación desde plantilla. Devolverá { title, slides: [{ title, html, notes }] }.
 const TEMPLATES = JSON.parse(await fs.readFile(new URL('./src/templates/slides.json', import.meta.url), 'utf8'));
-export function buildPrompt(t, { topic, audience, minutes, slides }) {
+export function buildPrompt(t, { topic, audience, tone, minutes, slides, parts }) {
+  const group = Array.isArray(parts) && parts.length ? [
+    'Presentación en grupo. Aportes en orden (cada uno se convierte en una o más diapositivas; conserva lo que cada persona quiere contar y su tiempo, pero unifica tono y estilo para que parezca de un solo autor; marca cada diapositiva con su presentador):',
+    ...parts.slice(0, 100).map((p, i) => `${i + 1}. [${String(p.presenter || 'Sin asignar').slice(0, 60)} · ${+p.seconds || 60} s] ${String(p.text || '').slice(0, 3000)}`),
+  ] : [];
   return [
     `Plantilla: "${t.title_en}". Su brief original (solo como referencia de estilo, estructura y nivel; su tema de ejemplo NO es el tema real):`,
     t.prompt,
     '---',
     `Tema real: ${String(topic).slice(0, 4000)}`,
     `Audiencia: ${String(audience || 'general').slice(0, 300)}`,
+    tone ? `Tono: ${String(tone).slice(0, 200)}` : '',
     `Duración: ${+minutes || 10} min · ${+slides || 10} diapositivas.`,
+    ...group,
     'No hagas preguntas: si falta algo, asume lo razonable. Escribe todo en español.',
-    'Usa el sistema visual de la plantilla (HTML adjunto). Devuelve solo JSON: {"title": string, "slides": [{"title": string, "html": string, "notes": string}]}, donde notes es el guion del orador para el teleprompter, ajustado al tiempo de cada diapositiva.',
-  ].join('\n');
+    'Usa el sistema visual de la plantilla (HTML adjunto). Devuelve solo JSON: {"title": string, "slides": [{"title": string, "html": string, "notes": string, "presenter"?: string}]}, donde notes es el guion del orador para el teleprompter, ajustado al tiempo de cada diapositiva.',
+  ].filter(Boolean).join('\n');
 }
-app.post('/api/generate', express.json({ limit: '50kb' }), async (req, res) => {
+app.post('/api/generate', express.json({ limit: '400kb' }), async (req, res) => {
   const t = TEMPLATES.find((x) => x.id === req.body?.templateId);
   if (!t) return res.status(404).json({ error: 'Plantilla no encontrada' });
   if (!req.body.topic?.trim()) return res.status(400).json({ error: 'Falta el tema' });
