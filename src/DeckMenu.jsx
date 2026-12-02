@@ -1,6 +1,7 @@
 // Menú ⋯ de una presentación (tarjetas y página de la presentación).
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { MoreHorizontal, Pencil, Copy, Download, Trash2, FileUp, FolderInput, LogOut } from 'lucide-react';
 import { duplicateDeck, downloadPdf, deleteDeck, replaceDeckFile, updateDeck, removeMember } from './store.js';
 import { currentUser } from './supabase.js';
@@ -31,6 +32,7 @@ function FolderTags({ deck, folders, onClose, onSaved }) {
 }
 
 export default function DeckMenu({ deck, folders = [], onRename, onDuplicated, onDeleted, onChanged }) {
+  const nav = useNavigate();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState('');
   const [ft, setFt] = useState(false);
@@ -60,8 +62,10 @@ export default function DeckMenu({ deck, folders = [], onRename, onDuplicated, o
         <div className="menu-pop card" role="menu">
           {onRename && deck.isOwner !== false && <button role="menuitem" onClick={act('', async () => onRename())}><Pencil size={16} /> Renombrar</button>}
           <button role="menuitem" onClick={act('Duplicando…', async () => onDuplicated?.(await duplicateDeck(deck.id)))}><Copy size={16} /> Duplicar</button>
-          {deck.isOwner !== false && <button role="menuitem" onClick={(e) => { e.stopPropagation(); setOpen(false); file.current.click(); }}><FileUp size={16} /> Reemplazar archivo</button>}
-          <button role="menuitem" onClick={act('', () => downloadPdf(deck))}><Download size={16} /> Descargar PDF</button>
+          {deck.doc ? deck.isOwner !== false && <button role="menuitem" onClick={act('', async () => nav(`/app/editor/${deck.id}`))}><Pencil size={16} /> Editar diapositivas</button> : <>
+            {deck.isOwner !== false && <button role="menuitem" onClick={(e) => { e.stopPropagation(); setOpen(false); file.current.click(); }}><FileUp size={16} /> Reemplazar archivo</button>}
+            <button role="menuitem" onClick={act('', () => downloadPdf(deck))}><Download size={16} /> Descargar PDF</button>
+          </>}
           {deck.isOwner !== false && <button role="menuitem" onClick={(e) => { e.stopPropagation(); setOpen(false); setFt(true); }}><FolderInput size={16} /> Carpeta y etiquetas</button>}
           <hr />
           {deck.isOwner === false ? (

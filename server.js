@@ -57,7 +57,10 @@ export function buildPrompt(t, { topic, audience, tone, minutes, slides, parts }
     'Usa el sistema visual de la plantilla (HTML adjunto). Devuelve solo JSON: {"title": string, "slides": [{"title": string, "html": string, "notes": string, "presenter"?: string}]}, donde notes es el guion del orador para el teleprompter, ajustado al tiempo de cada diapositiva.',
   ].filter(Boolean).join('\n');
 }
-app.post('/api/generate', express.json({ limit: '400kb' }), async (req, res) => {
+app.post('/api/generate', express.json({ limit: '4mb' }), async (req, res) => {
+  // Editor: cambios en una presentación editable (body: { mode: 'edit', instruction, doc, slide }).
+  // ponytail: sin proveedor de IA; al añadirlo, pedir un doc nuevo con el mismo esquema (design.jsx) y validarlo.
+  if (req.body?.mode === 'edit') return res.status(501).json({ error: 'El chat con IA aún no está activado. Mientras tanto, edita en la pestaña Contenido.' });
   const t = TEMPLATES.find((x) => x.id === req.body?.templateId);
   if (!t) return res.status(404).json({ error: 'Plantilla no encontrada' });
   if (!req.body.topic?.trim()) return res.status(400).json({ error: 'Falta el tema' });

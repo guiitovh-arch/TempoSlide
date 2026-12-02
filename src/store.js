@@ -33,7 +33,7 @@ const remote = async () => { const user = await currentUser(); return user ? { s
 const pdfPath = (ownerId, id) => `${ownerId}/${id}.pdf`;
 const AUDIO = 'rehearsal-audio';
 
-const META = ['title', 'fileName', 'createdAt', 'targetMinutes', 'folder', 'tags', 'context', 'guessMinutes', 'slideCount', 'timesFromNotes', 'draft'];
+const META = ['title', 'fileName', 'createdAt', 'targetMinutes', 'folder', 'tags', 'context', 'guessMinutes', 'slideCount', 'timesFromNotes', 'draft', 'doc'];
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
 const ARRAYS = { notes: 'notes', plan: 'plan_seconds', types: 'type', skipped: 'omitted', presenterOf: 'presenter_id' };
 const slideCountOf = (d) => Math.max(d.slideCount || 0, ...Object.keys(ARRAYS).map((k) => d[k]?.length || 0));
@@ -102,6 +102,9 @@ async function saveDiff(r, cur, next) {
       if (!must(res).length) throw new Error(`No puedes editar la diapositiva ${i + 1}: está asignada a otra persona.`);
     }));
   }
+  // Presentación editable que ha perdido diapositivas: borrar las filas sobrantes.
+  const extra = next.doc && cur.isOwner ? [...have].filter((i) => i >= n) : [];
+  if (extra.length) ops.push(r.sb.from('slides').delete().eq('deck_id', cur.id).in('idx', extra).then(must));
   await Promise.all(ops);
 }
 
@@ -146,6 +149,18 @@ export async function createDeck({ title, fileName, pdf, notes, targetMinutes })
   if (!r) return putDeck(base);
   must(await r.sb.from('decks').insert({ id, user_id: r.user.id, data: pick(base, META) }));
   if (notes.length) must(await r.sb.from('slides').insert(notes.map((t, idx) => ({ deck_id: id, idx, notes: t || '' }))));
+  return getDeck(id);
+}
+
+// Presentación creada en TempoSlide (diapositivas HTML en data.doc, sin PDF).
+export async function createDocDeck({ title, doc, notes = [], targetMinutes = 10 }) {
+  const id = crypto.randomUUID();
+  const n = doc.slides.length;
+  const base = { id, title, createdAt: new Date().toISOString(), targetMinutes, doc, slideCount: n, notes: Array.from({ length: n }, (_, i) => notes[i] || ''), plan: [], types: [], skipped: [], presenterOf: [], presenters: [], sessions: [] };
+  const r = await remote();
+  if (!r) return putDeck(base);
+  must(await r.sb.from('decks').insert({ id, user_id: r.user.id, data: pick(base, META) }));
+  must(await r.sb.from('slides').insert(base.notes.map((t, idx) => ({ deck_id: id, idx, notes: t }))));
   return getDeck(id);
 }
 
@@ -194,7 +209,7 @@ export async function importLocalDecks() {
   const r = await remote();
   for (const d of local) {
     const pdf = await tx('pdfs', 'readonly', (s) => s.get(d.id));
-    const created = await createDeck({ title: d.title, fileName: d.fileName, pdf, notes: d.notes || [], targetMinutes: d.targetMinutes });
+    const created = await createDeck({ title: d.title, fileName: d.fileName, pdf: await getPdf(id), notes: d.notes || [], targetMinutes: d.targetMinutes });
     const { id: _i, createdAt: _c, sessions, presenters, ...rest } = d;
     await updateDeck(created.id, { ...rest, presenterOf: [] }); // los presentadores locales no se migran
     for (const s of sessions || []) must(await r.sb.from('rehearsals').insert({ id: s.id, deck_id: created.id, data: s }));
@@ -210,8 +225,7 @@ export const clearPdfCache = () => tx('pdfs', 'readwrite', (s) => s.clear());
 // Duplicar: misma presentación (PDF, notas, plan) sin ensayos ni grupo.
 export async function duplicateDeck(id) {
   const d = await getDeck(id);
-  const pdf = await getPdf(id);
-  const copy = await createDeck({ title: `${d.title} (copia)`, fileName: d.fileName, pdf, notes: d.notes, targetMinutes: d.targetMinutes });
+  const copy = d.doc ? await createDocDeck({ title: `${d.title} (copia)`, doc: d.doc, notes: d.notes, targetMinutes: d.targetMinutes }) : await createDeck({ title: `${d.title} (copia)`, fileName: d.fileName, pdf: await getPdf(id), notes: d.notes, targetMinutes: d.targetMinutes });
   return updateDeck(copy.id, { ...pick(d, META), title: copy.title, createdAt: copy.createdAt, plan: d.plan, types: d.types, skipped: d.skipped });
 }
 

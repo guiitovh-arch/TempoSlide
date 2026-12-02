@@ -3,17 +3,71 @@
 // Catálogo: src/templates/slides.json (plantillas de Open Design · Comunidad · Slides, licencia MIT).
 //   title/description/category en español para la interfaz; *_en y prompt tal cual vienen de la fuente.
 //   template/preview → archivos estáticos en public/templates/<id>/ (con su LICENSE cuando la trae).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
-import { Wand2, ExternalLink, Users, X, Search } from 'lucide-react';
+import { Wand2, ExternalLink, Users, X, Search, ChevronLeft, ChevronRight, Pencil } from 'lucide-react';
 import { AppNav } from './Dashboard.jsx';
 import { useAuth } from './supabase.js';
-import { listDrafts, createDraft } from './store.js';
+import { listDrafts, createDraft, createDocDeck } from './store.js';
+import { HtmlSlide, THEMES, STARTER, newSlide, newDoc } from './design.jsx';
 import TEMPLATES from './templates/slides.json';
 
 const CATS = [...new Set(TEMPLATES.map((t) => t.category))].sort((a, b) => a.localeCompare(b, 'es'));
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+function useModal(onClose) {
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', k);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
+  }, []);
+}
+
+// Tema propio de TempoSlide: carrusel con sus diapositivas de ejemplo y «Usar plantilla» → editor.
+const SAMPLES = STARTER.map(newSlide);
+function ThemeModal({ t, onClose }) {
+  const nav = useNavigate();
+  const track = useRef(null);
+  const [at, setAt] = useState(0);
+  const [title, setTitle] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  useModal(onClose);
+  const go = (i) => { const el = track.current?.children[i]; el && track.current.scrollTo({ left: el.offsetLeft - (track.current.clientWidth - el.clientWidth) / 2, behavior: 'smooth' }); };
+  const onScroll = (e) => { const el = e.currentTarget; setAt(Math.round(el.scrollLeft / (el.children[0]?.clientWidth + 16 || 1))); };
+  const use = async (e) => {
+    e.preventDefault(); setBusy(true); setMsg('');
+    try { nav(`/app/editor/${(await createDocDeck({ title: title.trim().slice(0, 120) || 'Presentación sin título', doc: newDoc(t.id) })).id}`); }
+    catch (err) { setMsg(err.message); setBusy(false); }
+  };
+  return createPortal(
+    <div className="modal-bg tpl-modal-bg" onClick={onClose}>
+      <div className="tpl-modal" role="dialog" aria-modal="true" aria-label={t.name} onClick={(e) => e.stopPropagation()}>
+        <button className="icon-btn tpl-close" onClick={onClose} aria-label="Cerrar"><X size={18} /></button>
+        <div className="tpl-stage theme-stage">
+          <div className="carousel" ref={track} onScroll={onScroll}>
+            {SAMPLES.map((s) => <div key={s.id}><HtmlSlide theme={{ id: t.id }} slide={s} /></div>)}
+          </div>
+          <div className="carousel-nav">
+            <button className="icon-btn" onClick={() => go(Math.max(0, at - 1))} aria-label="Anterior"><ChevronLeft size={16} /></button>
+            <span className="carousel-dots">{SAMPLES.map((s, i) => <button key={s.id} className={i === at ? 'on' : ''} onClick={() => go(i)} aria-label={`Diapositiva ${i + 1}`} />)}</span>
+            <button className="icon-btn" onClick={() => go(Math.min(SAMPLES.length - 1, at + 1))} aria-label="Siguiente"><ChevronRight size={16} /></button>
+          </div>
+        </div>
+        <form className="tpl-side" onSubmit={use}>
+          <span className="eyebrow">TempoSlide · editable</span>
+          <h2>{t.name}</h2>
+          <p className="muted">{t.desc}</p>
+          <p className="small muted">{SAMPLES.length} diapositivas de ejemplo. Cambias textos, imágenes, colores y fuentes en el editor, y escribes el guion de cada una para el teleprompter.</p>
+          <label>Título de tu presentación<input className="text-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ej.: Defensa del TFM" autoFocus /></label>
+          <button className="btn primary full" disabled={busy}><Pencil size={16} /> {busy ? 'Creando…' : 'Usar plantilla'}</button>
+          {msg && <p className="small err">{msg}</p>}
+        </form>
+      </div>
+    </div>, document.body);
+}
 
 function TemplateModal({ t, onClose }) {
   const auth = useAuth();
@@ -22,12 +76,7 @@ function TemplateModal({ t, onClose }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const set = (k) => (e) => setBrief({ ...brief, [k]: e.target.value });
-  useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', k);
-    document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
-  }, []);
+  useModal(onClose);
   const generate = async (e) => {
     e.preventDefault();
     setBusy(true); setMsg('');
@@ -78,8 +127,11 @@ export default function Create() {
   const [cat, setCat] = useState('');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(null);
+  const [theme, setTheme] = useState(null);
+  const [tab, setTab] = useState('todas');
   useEffect(() => { if (auth.user) listDrafts().then(setDrafts).catch(() => {}); }, [auth.user?.id]);
-  const shown = TEMPLATES.filter((t) => (!cat || t.category === cat) && (!q || norm(`${t.title} ${t.description} ${t.category}`).includes(norm(q))));
+  const themes = tab === 'comunidad' || cat ? [] : THEMES.filter((t) => !q || norm(`${t.name} ${t.desc}`).includes(norm(q)));
+  const shown = tab === 'tempo' ? [] : TEMPLATES.filter((t) => (!cat || t.category === cat) && (!q || norm(`${t.title} ${t.description} ${t.category}`).includes(norm(q))));
   return (
     <div className="app">
       <AppNav />
@@ -92,10 +144,10 @@ export default function Create() {
           </div>
           <div className="create-filters">
             <label className="search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" aria-label="Buscar plantilla" /></label>
-            <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría">
+            {tab !== 'tempo' && <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría">
               <option value="">Todas las categorías ({TEMPLATES.length})</option>
               {CATS.map((c) => <option key={c} value={c}>{c} ({TEMPLATES.filter((t) => t.category === c).length})</option>)}
-            </select>
+            </select>}
           </div>
         </div>
         {drafts.length > 0 && (
@@ -104,8 +156,17 @@ export default function Create() {
             <ul>{drafts.map((d) => <li key={d.id}><Link to={`/app/crear/${d.id}`}>{d.title}</Link> <small className="muted">{d.members.length} miembro{d.members.length === 1 ? '' : 's'} · {d._rows.length} aporte{d._rows.length === 1 ? '' : 's'}{d.isOwner ? ' · organizas tú' : ''}</small></li>)}</ul>
           </div>
         )}
-        {shown.length === 0 ? <p className="card muted">No hay plantillas con esa búsqueda.</p> : (
+        <div className="seg">
+          {[['todas', 'Todas'], ['tempo', 'Editables'], ['comunidad', 'Comunidad']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+        </div>
+        {themes.length + shown.length === 0 ? <p className="card muted">No hay plantillas con esa búsqueda.</p> : (
           <div className="tpl-grid">
+            {themes.map((t) => (
+              <button key={t.id} className="tpl" onClick={() => setTheme(t)}>
+                <HtmlSlide theme={{ id: t.id }} slide={SAMPLES[0]} />
+                <span className="tpl-meta"><b>{t.name}</b><small>TempoSlide · editable</small></span>
+              </button>
+            ))}
             {shown.map((t) => (
               <button key={t.id} className="tpl" onClick={() => setOpen(t)}>
                 <img src={t.preview} alt="" loading="lazy" />
@@ -116,6 +177,7 @@ export default function Create() {
         )}
       </main>
       {open && <TemplateModal t={open} onClose={() => setOpen(null)} />}
+      {theme && <ThemeModal t={theme} onClose={() => setTheme(null)} />}
     </div>
   );
 }

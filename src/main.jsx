@@ -14,6 +14,7 @@ import Analyzer from './Analyzer.jsx';
 import Library from './Library.jsx';
 import Create from './Create.jsx';
 import Draft from './Draft.jsx';
+import Editor from './Editor.jsx';
 import { Events, EventDetail, SpeakersPage, PostersPage } from './Org.jsx';
 import Organizer from './Organizer.jsx';
 import { JoinPage } from './Group.jsx';
@@ -45,6 +46,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/app/presentaciones" element={guard(<Library />)} />
       <Route path="/app/crear" element={guard(<Create />)} />
       <Route path="/app/crear/:id" element={guard(<Draft />)} />
+      <Route path="/app/editor/:id" element={guard(<Editor />)} />
       <Route path="/app/eventos" element={guard(<Events />)} />
       <Route path="/app/eventos/:id" element={guard(<EventDetail />)} />
       <Route path="/app/organizador" element={guard(<Organizer />)} />

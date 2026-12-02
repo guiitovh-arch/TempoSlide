@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import * as pdfjs from 'pdfjs-dist';
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { getPdf } from './store.js';
+import { getPdf, getDeck } from './store.js';
+import { HtmlSlide } from './design.jsx';
 
 pdfjs.GlobalWorkerOptions.workerSrc = worker;
 const cache = new Map();
 export const loadPdf = (id) => {
-  if (!cache.has(id)) cache.set(id, getPdf(id).then(async (b) => pdfjs.getDocument({ data: new Uint8Array(await b.arrayBuffer()) }).promise));
+  // Presentación creada en TempoSlide (sin PDF): un «doc» virtual con las diapositivas HTML.
+  if (!cache.has(id)) cache.set(id, getDeck(id).then(async (d) => d?.doc ? { html: true, numPages: d.doc.slides.length, ...d.doc }
+    : pdfjs.getDocument({ data: new Uint8Array(await (await getPdf(id)).arrayBuffer()) }).promise));
   return cache.get(id);
 };
 
@@ -25,7 +28,7 @@ export default function Slide({ doc, page, className = '', black = false }) {
   const [ratio, setRatio] = useState(9 / 16);
 
   useEffect(() => {
-    if (!doc || page < 0 || page >= doc.numPages) return;
+    if (!doc || doc.html || page < 0 || page >= doc.numPages) return;
     let task, cancelled = false;
     const draw = async () => {
       const p = await doc.getPage(page + 1);
@@ -48,6 +51,11 @@ export default function Slide({ doc, page, className = '', black = false }) {
     return () => { cancelled = true; ro.disconnect(); task?.cancel(); };
   }, [doc, page]);
 
+  if (doc?.html) return (
+    <div ref={wrap} className={`slide ${className}`} style={{ aspectRatio: '16/9', '--ar': 16 / 9 }}>
+      {page < doc.numPages ? <div style={{ opacity: black ? 0 : 1, transition: 'opacity .25s' }}><HtmlSlide theme={doc.theme} slide={doc.slides[page]} /></div> : <div className="slide-empty">Fin</div>}
+    </div>
+  );
   return (
     <div ref={wrap} className={`slide ${className}`} style={{ aspectRatio: `${1 / ratio}`, "--ar": 1 / ratio }}>
       {doc && page < doc.numPages ? <canvas ref={canvas} style={{ opacity: black ? 0 : 1 }} /> : <div className="slide-empty">{doc ? 'Fin' : ''}</div>}
