@@ -1,0 +1,2153 @@
+[
+  {
+    "id": "editorial",
+    "title": "Editorial",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "editorial",
+      "minimal",
+      "fotografia-deportiva",
+      "color-saturado"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: tagline 2 líneas izq + párrafo der + 3 fotos cuadradas"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "dos líneas + collage de fotos en marquee vertical animado (headline negro + 2ª línea gris)"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo \"See it in action\""
+      },
+      {
+        "type": "profile",
+        "summary": "perfil: foto grande + headline + bio + tabla de datos (años, ciudad, área)"
+      },
+      {
+        "type": "process",
+        "summary": "proceso \"How it works\" 4 tarjetas foto+paso"
+      },
+      {
+        "type": "testimonials",
+        "summary": "testimonios \"What people are saying\" grid 2x2 tarjetas cita"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas \"Explore the highlights\" tabs + texto + foto"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "map",
+        "summary": "mapa mundial"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos: donut + anillos (azules)"
+      },
+      {
+        "type": "process",
+        "summary": "proceso numerado: statement grande + 01·02·03·04"
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "gráfico cascada (waterfall) azul/rojo/negro con panel lateral gris"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo (funnel) azul con 4 métricas"
+      },
+      {
+        "type": "statement",
+        "summary": "impacto: foto a sangre + tagline blanca grande"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\" + 3 contactos"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + 3 tarjetas foto con % superpuesto"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM círculos azules"
+      },
+      {
+        "type": "form",
+        "summary": "formulario: foto + form"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz opciones"
+      },
+      {
+        "type": "process",
+        "summary": "proceso (variante) 4 tarjetas"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#EBEBEB",
+        "#FFFFFF",
+        "#0A0A0A",
+        "#6B7280",
+        "#2563EB",
+        "#DC2626",
+        "#0E8F5A",
+        "#1673B5",
+        "#D9705A",
+        "#E8B91F"
+      ],
+      "fonts": "Inter-like grotesk",
+      "traits": [
+        "frame #EBEBEB, slide #FFFFFF, ink #0A0A0A, gris #6B7280, accent azul #2563EB rojo #DC2626",
+        "fotos deporte color saturado con motion blur (verde #0E8F5A, azul #1673B5, terracota #D9705A, amarillo #E8B91F)",
+        "mucho blanco, esquinas redondeadas"
+      ]
+    },
+    "screenshots": [
+      "decks/editorial/01-portada.png",
+      "decks/editorial/12-grafico-cascada.png",
+      "decks/editorial/14-impacto-foto.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "corporate",
+    "title": "Corporate",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "corporativo",
+      "grotesk",
+      "blanco-y-negro",
+      "tarjetas-oscuras"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: eyebrow pill + headline centrado 2 líneas + subtítulo; banda foto B/N inferior con 5 items"
+      },
+      {
+        "type": "quote",
+        "summary": "cita/testimonio: avatar+nombre izq, tarjeta negra con cita grande der"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes: headline + 3 KPIs % en columnas con divisores"
+      },
+      {
+        "type": "agenda",
+        "summary": "índice: \"What we'll cover\" lista numerada 01-05 con descripciones a la derecha"
+      },
+      {
+        "type": "process",
+        "summary": "proceso: \"How it works\" pasos con foto + título"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos: headline + 2 tarjetas negras (donut + anillos radiales)"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz: \"Which option is correct?\" opciones A-D interactivas"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre: \"Thank you.\" + línea"
+      },
+      {
+        "type": "team",
+        "summary": "perfil/equipo: tabla con foto, nombre, rol, año"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas: \"Download the materials\" grid 2x2 tarjetas con botón"
+      },
+      {
+        "type": "pricing-table",
+        "summary": "comparación: \"Compare plans\" tabla de precios con checks"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + tarjeta foto con dato 38%"
+      },
+      {
+        "type": "map",
+        "summary": "mapa: mapa mundial con ciudades marcadas + leyenda"
+      },
+      {
+        "type": "form",
+        "summary": "formulario: foto izquierda + formulario (nombre, email...) + botón"
+      },
+      {
+        "type": "embed",
+        "summary": "embed: \"Test it yourself\" captura de web/app embebida"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo: \"See it in action\" vídeo con play"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado: TAM/SAM/SOM círculos concéntricos + cifras"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos barras: 2 tarjetas negras barras vertical/horizontal"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas: \"Explore the highlights\" tabs + texto + foto"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos línea: 2 tarjetas negras área/línea"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#9CA3AF",
+        "#DCDCDC",
+        "#111111",
+        "#FFFFFF"
+      ],
+      "fonts": "grotesca sans (tipo Archivo / Helvetica)",
+      "traits": [
+        "slide gris claro sobre marco gris medio",
+        "etiquetas tipo píldora '• SECTION TITLE' con filete",
+        "tarjetas negras para gráficos",
+        "fotos en blanco y negro"
+      ]
+    },
+    "screenshots": [
+      "decks/corporate/01-portada.png",
+      "decks/corporate/06-graficos-donut.png",
+      "decks/corporate/13-mapa.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "1984",
+    "title": "1984",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "retro",
+      "mac-clasico",
+      "pixel",
+      "dithering",
+      "1-bit"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: barra ventana + eyebrow + headline pixel centrado + banda patrón disquetes con 5 items"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + 3 tarjetas foto dither con %"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes 3 KPIs"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "process",
+        "summary": "proceso \"How it works\" 4 fotos dither"
+      },
+      {
+        "type": "timeline",
+        "summary": "timeline: 4 columnas con etiqueta negra (Private beta, Public beta, GA, Scale), fechas abajo, regla de ticks, flecha > (carrusel)"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto dither"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\" + contactos"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo negro/grises"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut+anillos"
+      },
+      {
+        "type": "two-column",
+        "summary": "dos columnas de texto + foto dither a sangre"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas grid 2x2"
+      },
+      {
+        "type": "quote",
+        "summary": "testimonio foto + cita grande"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM (círculo con trama de puntos)"
+      },
+      {
+        "type": "map",
+        "summary": "mapa mundial"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn \"Where the circles overlap\" 2 círculos"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "grid 3x2 de mini-secciones/características"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después con slider deslizable"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#6B6B6B",
+        "#FFFFFF"
+      ],
+      "fonts": "fuente pixel/bitmap para titulares + monoespaciada para cuerpo",
+      "traits": [
+        "frame #6B6B6B, slide #FFFFFF, tinta #000",
+        "barra de ventana tipo Mac clásico (doble línea + cuadrados + etiqueta centrada \"COVER\"/\"TIMELINE\")",
+        "fotos en dithering B/N 1-bit",
+        "patrón isométrico de disquetes"
+      ]
+    },
+    "screenshots": [
+      "decks/1984/01-portada.png",
+      "decks/1984/07-timeline.png",
+      "decks/1984/13-dos-columnas-foto.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "pure-white",
+    "title": "Pure White",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "minimal",
+      "blanco",
+      "fotografia-bn",
+      "sobrio"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: foto B/N a sangre oscura + tagline blanca grande arriba izq + subtítulo abajo"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn 2 círculos"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas grid 2x2"
+      },
+      {
+        "type": "profile",
+        "summary": "perfil 3 columnas: foto vertical + bio + lista"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "timeline",
+        "summary": "timeline 4 columnas con chips negros y fechas"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos barras vertical + horizontal"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después slider"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 4 fotos B/N + pasos"
+      },
+      {
+        "type": "testimonials",
+        "summary": "testimonios grid 2x2"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "grid 3x2 características"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "cover",
+        "summary": "portada alternativa: headline centrado + banda foto oscura con 5 items"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\" + contactos"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible (acordeón horizontal de 4 paneles foto)"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes 3 KPIs (con count-up animado)"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#EBEBEB",
+        "#FFFFFF",
+        "#111111",
+        "#6B7280",
+        "#F5F5F5"
+      ],
+      "fonts": "",
+      "traits": [
+        "frame #EBEBEB, slide #FFFFFF, tinta #111111, gris #6B7280, tarjetas #F5F5F5",
+        "Inter-like",
+        "fotos deportivas B/N con motion blur",
+        "eyebrows en versalitas espaciadas",
+        "minimal"
+      ]
+    },
+    "screenshots": [
+      "decks/pure-white/01-portada.png",
+      "decks/pure-white/12-proceso.png",
+      "decks/pure-white/19-galeria-expandible.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "xp",
+    "title": "XP",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "retro",
+      "windows-xp",
+      "nostalgia-2000",
+      "ventanas"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada split: texto izq (eyebrow \"THE CHALLENGE\", headline, 3 detalles) + foto der"
+      },
+      {
+        "type": "statement",
+        "summary": "impacto: foto playa a sangre + tagline blanca"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo azul"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes 3 KPIs"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas grid 2x2 tarjetas grises"
+      },
+      {
+        "type": "process",
+        "summary": "lista de proceso 01-04 (Understand/Prototype/Build/Launch) con descripciones a la derecha"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz con botones grises estilo Windows"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "quote",
+        "summary": "cita centrada con avatar"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut + anillos"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 3 fotos"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "map",
+        "summary": "mapa azul"
+      },
+      {
+        "type": "table",
+        "summary": "tabla \"Quick insights\" con indicadores verde/rojo"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + 3 tarjetas foto con %"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\""
+      }
+    ],
+    "style": {
+      "palette": [
+        "#0A246A",
+        "#3A6EA5",
+        "#FFFFFF",
+        "#F7F7F7",
+        "#0B2F8A",
+        "#D4D0C8"
+      ],
+      "fonts": "tipografía humanista tipo Trebuchet/Tahoma",
+      "traits": [
+        "fondo wallpaper colina verde/cielo azul (estilo escritorio años 2000), cada slide es una \"ventana\" con barra de título azul degradado #0A246A→#3A6EA5, menú File/Edit/View/Insert/Format/Help, barra de estado (\"Slide 1 of 4\", \"Press F5 to present\")",
+        "slide #FFFFFF/#F7F7F7, azul navy #0B2F8A, gris ventana #D4D0C8",
+        "fotos stock saturadas (globo, playa, tulipanes)",
+        "captions tipo \"IMAGE_01.BMP\""
+      ]
+    },
+    "screenshots": [
+      "decks/xp/01-portada.png",
+      "decks/xp/06-lista-proceso.png",
+      "decks/xp/17-mapa.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "matrix",
+    "title": "Matrix",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "terminal",
+      "hacker",
+      "monoespaciada",
+      "verde-fosforo",
+      "crt"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "gráfico cascada (primer slide, sin portada clásica): headline izq + chart der"
+      },
+      {
+        "type": "process",
+        "summary": "lista de proceso 01-04"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut + anillos"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "quote",
+        "summary": "testimonio: imagen de líneas verdes + cita mayúsculas"
+      },
+      {
+        "type": "map",
+        "summary": "mapa de puntos verde"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "tagline + 3 imágenes glitch"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo tintado verde"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes 3 KPIs"
+      },
+      {
+        "type": "table",
+        "summary": "tabla \"Goals & tracking\" con estados"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 3 imágenes"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos barras"
+      },
+      {
+        "type": "profile",
+        "summary": "perfil: imagen + bio en columnas"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 4 imágenes"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + imagen"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos línea/área"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"THANK YOU.\""
+      }
+    ],
+    "style": {
+      "palette": [
+        "#050A05",
+        "#22FF55",
+        "#16A34A",
+        "#F59E0B"
+      ],
+      "fonts": "monoespaciada en MAYÚSCULAS tipo terminal (VT323/IBM Plex Mono), etiquetas tipo \"[SYS::OK]\", \"PLOT/WATERFALL -- RUN 0X2F\", cursor \"_\" o \"..\"",
+      "traits": [
+        "fondo #050A05 con retícula de puntos, verde fósforo #22FF55 / #16A34A, ámbar #F59E0B como acento (decrease)",
+        "imágenes tintadas en verde con scanlines",
+        "efecto CRT/glow"
+      ]
+    },
+    "screenshots": [
+      "decks/matrix/01-grafico-cascada.png",
+      "decks/matrix/07-venn.png",
+      "decks/matrix/09-video.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "zitrone",
+    "title": "Zitrone",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "brutalista",
+      "pop",
+      "amarillo",
+      "alto-contraste"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: foto concierto B/N a sangre + statement amarillo mayúsculas 2 líneas + barra corta amarilla"
+      },
+      {
+        "type": "profile",
+        "summary": "perfil: foto B/N + headline mayúsculas + bio + tabla (experience, based in, focus)"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo negro/grises sobre amarillo"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + 3 fotos con %"
+      },
+      {
+        "type": "map",
+        "summary": "mapa negro sobre amarillo"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 4 fotos"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "dos líneas + collage fotos animado"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "process",
+        "summary": "statement + pasos 01·02·03·04"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos línea/área"
+      },
+      {
+        "type": "quote",
+        "summary": "testimonio: autor izq + cita grande"
+      },
+      {
+        "type": "two-column",
+        "summary": "dos columnas texto + foto"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible 4 paneles (duotono amarillo)"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 3 fotos"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut + anillos"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"THANK YOU.\" + contactos"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#FFDD00",
+        "#0A0A0A"
+      ],
+      "fonts": "titulares sans grotesk bold en MAYÚSCULAS (Inter Black-like) + cuerpo sans",
+      "traits": [
+        "amarillo limón #FFDD00 + negro #0A0A0A",
+        "marco negro",
+        "etiquetas en caja negra con texto amarillo",
+        "fotos de conciertos/deporte B/N alto contraste (a veces duotono amarillo)",
+        "muy alto contraste, brutalista-pop"
+      ]
+    },
+    "screenshots": [
+      "decks/zitrone/01-portada.png",
+      "decks/zitrone/02-perfil.png",
+      "decks/zitrone/16-galeria-expandible.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "minimal",
+    "title": "Minimal",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "minimal",
+      "serif-editorial",
+      "crema",
+      "mucho-aire"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: foto B/N a sangre + tagline serif blanca + subtítulo"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "process",
+        "summary": "lista proceso 01-04 serif grande"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos barras"
+      },
+      {
+        "type": "statement",
+        "summary": "statement centrado sobre foto oscura"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas (chips redondeados)"
+      },
+      {
+        "type": "team",
+        "summary": "equipo \"The people behind it\" 4 retratos con nombre/rol"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos línea/área"
+      },
+      {
+        "type": "quote",
+        "summary": "testimonio autor + cita"
+      },
+      {
+        "type": "stats",
+        "summary": "datos grandes 3 KPIs"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut + anillos"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "tagline + 3 fotos"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\""
+      },
+      {
+        "type": "table",
+        "summary": "tabla \"Goals & targets\""
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#D8D6C8",
+        "#F4F3EC",
+        "#1A1A1A",
+        "#8A8578"
+      ],
+      "fonts": "serif editorial para titulares (tipo Source Serif / Newsreader) + sans geométrica fina (Outfit-like) para cuerpo, eyebrows en versalitas espaciadas",
+      "traits": [
+        "frame salvia/piedra #D8D6C8, slide crema #F4F3EC, tinta #1A1A1A, gris cálido #8A8578",
+        "fotos B/N motion blur (skate, baloncesto, boxeo)",
+        "slide más grande en el marco, mucho aire"
+      ]
+    },
+    "screenshots": [
+      "decks/minimal/01-portada.png",
+      "decks/minimal/07-pestanas.png",
+      "decks/minimal/08-equipo.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "rewild",
+    "title": "Rewild",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "oscuro",
+      "grunge",
+      "rojo-neon",
+      "horror"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: statement rojo centrado sobre textura de grietas/fuego"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM círculos rojos"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "profile",
+        "summary": "perfil: foto + headline + tabla"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema: headline + 3 fotos rojas con %"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 4 fotos"
+      },
+      {
+        "type": "map",
+        "summary": "mapa rojo"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos barras"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "process",
+        "summary": "statement + pasos 01·02·03·04"
+      },
+      {
+        "type": "statement",
+        "summary": "statement 2 líneas sobre foto de edificio"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "grid 3x2 \"A short headline that frames who trusts you\" (logos/clientes)"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\""
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos línea/área"
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después slider"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 3 fotos"
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "gráfico cascada"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#1A0A0A",
+        "#050000",
+        "#FF2A12"
+      ],
+      "fonts": "display \"goteante\"/horror-grunge (tipo Creepster/Rubik Wet Paint) para titulares, monoespaciada pequeña para eyebrows/códigos (\"F16.01\"), itálica fina para cuerpo",
+      "traits": [
+        "fondo #1A0A0A / slide #050000, rojo neón #FF2A12 con glow",
+        "fotos oscuras tintadas en rojo, texturas de fuego/grietas",
+        "marco con línea fina y retícula"
+      ]
+    },
+    "screenshots": [
+      "decks/rewild/01-portada.png",
+      "decks/rewild/08-mapa.png",
+      "decks/rewild/12-statement-foto.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "sketchbook",
+    "title": "Sketchbook",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "manuscrito",
+      "libreta",
+      "washi-tape",
+      "dibujado-a-mano"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada: tagline manuscrita + subrayado azul + 3 fotos con cinta y marco a mano"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "gráficos donut azul + anillos rojos"
+      },
+      {
+        "type": "quote",
+        "summary": "testimonio foto + cita"
+      },
+      {
+        "type": "market-size",
+        "summary": "mercado TAM/SAM/SOM (azul, rojo, crema)"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "video",
+        "summary": "vídeo"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "problema 3 fotos con %"
+      },
+      {
+        "type": "team",
+        "summary": "equipo \"The people behind it\" 4 fotos enmarcadas"
+      },
+      {
+        "type": "agenda",
+        "summary": "índice \"What we'll cover\" lista numerada"
+      },
+      {
+        "type": "cover",
+        "summary": "portada alternativa: headline centrado + foto"
+      },
+      {
+        "type": "embed",
+        "summary": "embed"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 4 fotos"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "gráfico cascada azul/rojo"
+      },
+      {
+        "type": "pricing-table",
+        "summary": "comparación \"Compare plans\""
+      },
+      {
+        "type": "form",
+        "summary": "formulario + foto"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "closing",
+        "summary": "cierre \"Thank you.\""
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo azul/rojo/negro con métricas"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#E6D8A8",
+        "#FBF9F1",
+        "#2B2B2B",
+        "#2F6FE4",
+        "#D94A2B"
+      ],
+      "fonts": "fuente manuscrita/marker (tipo Kalam/Gochi Hand) para titulares + sans redondeada fina para cuerpo",
+      "traits": [
+        "frame arena/mantequilla #E6D8A8, slide papel #FBF9F1 con renglones de libreta azul claro, tinta #2B2B2B",
+        "acentos azul #2F6FE4 y rojo #D94A2B (subrayado a mano, flechas ↗)",
+        "bordes dibujados a mano irregulares",
+        "fotos color con cinta adhesiva (washi tape) en las esquinas"
+      ]
+    },
+    "screenshots": [
+      "decks/sketchbook/01-portada.png",
+      "decks/sketchbook/09-equipo.png",
+      "decks/sketchbook/20-embudo.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "industrial",
+    "title": "Industrial",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "industrial",
+      "cinta-de-peligro",
+      "condensada",
+      "sepia"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada (titular + franja de foto abajo)"
+      },
+      {
+        "type": "video",
+        "summary": "video \"See it in action\""
+      },
+      {
+        "type": "quote",
+        "summary": "cita de cliente"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas \"Explore the highlights\""
+      },
+      {
+        "type": "agenda",
+        "summary": "agenda \"What we'll cover\""
+      },
+      {
+        "type": "two-column",
+        "summary": "dos columnas texto + foto"
+      },
+      {
+        "type": "map",
+        "summary": "mapa mundial"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "titular + grilla de fotos"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "stats sobre tarjetas foto"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "pricing-table",
+        "summary": "Compare plans"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos de línea doble"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#D3D3CE",
+        "#8C8B85",
+        "#1E1E1E",
+        "#F5C400",
+        "#E0521F",
+        "#4A4A46"
+      ],
+      "fonts": "condensada sans en mayúsculas (tipo Oswald/Bebas) para titulares; mono pequeña para \"SPEC 07-A\"; sans para cuerpo.",
+      "traits": [
+        "cinta de peligro amarillo/negro en el borde superior",
+        "eyebrow en etiqueta amarilla con corchetes \"[ THE CHALLENGE ]\"",
+        "subrayado naranja corto bajo el titular",
+        "fotos industriales en sepia/duotono",
+        "marcas de esquina tipo plano técnico",
+        "códigos \"SPEC\""
+      ]
+    },
+    "screenshots": [
+      "decks/industrial/01-portada.png",
+      "decks/industrial/18-embudo.png",
+      "decks/industrial/20-graficos-linea.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "elegant",
+    "title": "Elegant",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "lujo",
+      "oscuro",
+      "serif",
+      "dorado"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada (titular + franja de foto)"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "cuatro tarjetas foto"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos de barras"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "grilla de enlaces/recursos"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "process",
+        "summary": "tres tarjetas foto \"How it works\""
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "cascada"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "titular + mosaico de fotos"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "table",
+        "summary": "tabla de objetivos"
+      },
+      {
+        "type": "stats",
+        "summary": "stats grandes"
+      },
+      {
+        "type": "video",
+        "summary": "video \"See it in action\""
+      },
+      {
+        "type": "market-size",
+        "summary": "TAM/SAM/SOM"
+      },
+      {
+        "type": "statement",
+        "summary": "statement sobre foto"
+      },
+      {
+        "type": "process",
+        "summary": "proceso numerado 01-04"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#121010",
+        "#1F1C17",
+        "#EDE6D8",
+        "#C9A86A",
+        "#8A8378",
+        "#3A352E"
+      ],
+      "fonts": "serif display ligera (tipo Fraunces/Canela light) para titulares; versalitas espaciadas doradas para eyebrows \"◆ THE CHALLENGE\"; serif pequeña para cuerpo.",
+      "traits": [
+        "lujo oscuro",
+        "fotos en tono sepia/arena (trigo",
+        "dunas",
+        "espirales)",
+        "filetes de 1px",
+        "mucho aire",
+        "numeración 01-04 en dorado",
+        "botones dorados planos",
+        "rombo ◆ como ornamento"
+      ]
+    },
+    "screenshots": [
+      "decks/elegant/01-portada.png",
+      "decks/elegant/17-video.png",
+      "decks/elegant/20-proceso.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "broadsheet",
+    "title": "Broadsheet",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "periodico",
+      "serif",
+      "grabados",
+      "columnas"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada a dos columnas + grabado"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (4 tarjetas)"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "feature-grid",
+        "summary": "grilla de secciones de texto"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos de barras"
+      },
+      {
+        "type": "stats",
+        "summary": "stats grandes"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos de línea"
+      },
+      {
+        "type": "timeline",
+        "summary": "timeline"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "quote",
+        "summary": "cita"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "team",
+        "summary": "equipo \"The people behind it\""
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas \"Explore the highlights\""
+      },
+      {
+        "type": "statement",
+        "summary": "statement sobre grabado"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#F4F1EA",
+        "#E8E2D3",
+        "#1A1714",
+        "#6B655C",
+        "#2A2622"
+      ],
+      "fonts": "serif de alto contraste (tipo Playfair Display) para titulares; serif de texto (tipo Source Serif) para columnas; versalitas espaciadas para eyebrows; itálica serif para notas de gráficos.",
+      "traits": [
+        "estética de periódico: columnas con filete vertical",
+        "capitular (drop cap)",
+        "titulares con doble filete inferior",
+        "grabados/ilustraciones en blanco y negro (tren de vapor",
+        "barcos)",
+        "folio y pie \"No. 12\"",
+        "textura de papel con cuadrícula sutil",
+        "gráficos monocromos negros"
+      ]
+    },
+    "screenshots": [
+      "decks/broadsheet/01-portada-dos-columnas.png",
+      "decks/broadsheet/07-graficos-barras.png",
+      "decks/broadsheet/14-venn.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "card-catalog",
+    "title": "Card Catalog",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "vintage",
+      "maquina-de-escribir",
+      "biblioteca",
+      "sepia"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada ficha + fila de ítems sobre foto"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "cuatro tarjetas foto"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos de línea"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "titular con retrato"
+      },
+      {
+        "type": "stats",
+        "summary": "statement largo + stats en rojo"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "quote",
+        "summary": "cita con foto"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "statement",
+        "summary": "statement sobre foto"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "stats sobre tarjetas foto"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas \"Explore the highlights\""
+      }
+    ],
+    "style": {
+      "palette": [
+        "#EFE6D2",
+        "#C4B89E",
+        "#2B2824",
+        "#B5372E",
+        "#8FA6C0",
+        "#6E665A"
+      ],
+      "fonts": "máquina de escribir (tipo Special Elite / Courier Prime) para titulares; sans pequeña para cuerpo; mono versalitas para referencias \"REF 001.4X · DRAWER 12\".",
+      "traits": [
+        "fichero de biblioteca: renglones azules de ficha",
+        "línea roja superior",
+        "sello rojo rotulado \"FILED — 2026\"",
+        "fotos sepia de libros/plumas/helechos",
+        "códigos de referencia",
+        "CTA rojo"
+      ]
+    },
+    "screenshots": [
+      "decks/card-catalog/01-portada.png",
+      "decks/card-catalog/07-embudo.png",
+      "decks/card-catalog/14-venn.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "bauhaus",
+    "title": "Bauhaus",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "bauhaus",
+      "colores-primarios",
+      "geometrico",
+      "modernismo"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "chart-funnel",
+        "summary": "embudo"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "process",
+        "summary": "proceso 01-04"
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "cascada"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "stats",
+        "summary": "stats grandes"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (3 fotos)"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "cover",
+        "summary": "portada titular + banda geométrica con ítems"
+      },
+      {
+        "type": "market-size",
+        "summary": "TAM/SAM/SOM"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "table",
+        "summary": "tabla de objetivos"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (4 fotos)"
+      },
+      {
+        "type": "testimonials",
+        "summary": "testimonios 2x2"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      }
+    ],
+    "style": {
+      "palette": [
+        "#F3F0E8",
+        "#D9D5C7",
+        "#111111",
+        "#1F5BA8",
+        "#C8302B",
+        "#7A1A17",
+        "#E8B020"
+      ],
+      "fonts": "grotesca sans negrita compacta (tipo Neue Haas / Inter Tight bold) para titulares; sans pequeña en versalitas espaciadas para eyebrows.",
+      "traits": [
+        "primarios Bauhaus",
+        "ornamento ● ■ ▲ en azul/amarillo/rojo",
+        "punto rojo antes del eyebrow",
+        "filete negro grueso bajo titular",
+        "fotos de arquitectura modernista y obras geométricas",
+        "tarjetas con borde negro y sombra dura (quiz)"
+      ]
+    },
+    "screenshots": [
+      "decks/bauhaus/01-embudo.png",
+      "decks/bauhaus/07-stats.png",
+      "decks/bauhaus/10-portada-titular.png",
+      "decks/bauhaus/14-quiz.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "blueprint",
+    "title": "Blueprint",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "plano-tecnico",
+      "azul",
+      "monoespaciada",
+      "cuadricula"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada titular + foto duotono"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "chart-bar",
+        "summary": "gráficos de barras"
+      },
+      {
+        "type": "stats",
+        "summary": "stats grandes"
+      },
+      {
+        "type": "before-after",
+        "summary": "antes/después"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos de línea"
+      },
+      {
+        "type": "market-size",
+        "summary": "TAM/SAM/SOM"
+      },
+      {
+        "type": "stats",
+        "summary": "statement + stats"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "quote",
+        "summary": "cita"
+      },
+      {
+        "type": "two-column",
+        "summary": "tres columnas con ilustración isométrica"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "cascada"
+      },
+      {
+        "type": "profile",
+        "summary": "perfil con foto y spec notes"
+      },
+      {
+        "type": "form",
+        "summary": "formulario"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "stats sobre fotos"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (4)"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#0D47A1",
+        "#0B2A63",
+        "#3D6CC4",
+        "#FFFFFF",
+        "#A9C4F5"
+      ],
+      "fonts": "monoespaciada (tipo JetBrains Mono / IBM Plex Mono) para titulares y cuerpo; manuscrita itálica para anotaciones (\"Front elevation ↓\", \"site photo — ref. sheet 10\").",
+      "traits": [
+        "plano técnico: cuadrícula",
+        "marcas de cruz en esquinas",
+        "etiquetas en caja \"DWG 10 | A SHORT LABEL\"",
+        "cotas/flechas de medida bajo titulares",
+        "fotos en duotono azul",
+        "notas a mano",
+        "listas \"SPEC NOTES\""
+      ]
+    },
+    "screenshots": [
+      "decks/blueprint/01-portada.png",
+      "decks/blueprint/07-tam-sam-som.png",
+      "decks/blueprint/14-perfil.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "botanical",
+    "title": "Botanical",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "natural",
+      "salvia",
+      "serif-italica",
+      "tonos-tierra"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "cover",
+        "summary": "portada titular itálico + franja de paisaje"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "chart-waterfall",
+        "summary": "cascada"
+      },
+      {
+        "type": "downloads",
+        "summary": "descargas 2x2"
+      },
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "pricing-table",
+        "summary": "Compare plans"
+      },
+      {
+        "type": "market-size",
+        "summary": "TAM/SAM/SOM"
+      },
+      {
+        "type": "two-column",
+        "summary": "dos columnas texto + foto"
+      },
+      {
+        "type": "tabs",
+        "summary": "pestañas"
+      },
+      {
+        "type": "team",
+        "summary": "equipo \"The people behind it\""
+      },
+      {
+        "type": "problem-stats",
+        "summary": "stats sobre fotos"
+      },
+      {
+        "type": "photo-grid",
+        "summary": "titular + tres fotos"
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "agenda",
+        "summary": "agenda"
+      },
+      {
+        "type": "testimonials",
+        "summary": "testimonios en 3 columnas"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#8DA585",
+        "#F3EDE2",
+        "#2F3A2C",
+        "#4E5E45",
+        "#C0623B",
+        "#9A9488"
+      ],
+      "fonts": "serif itálica display (tipo Cormorant Garamond italic) para titulares; sans pequeña espaciada en versalitas para eyebrows; sans para cuerpo.",
+      "traits": [
+        "tarjetas con esquinas redondeadas sobre fondo salvia",
+        "fotos editoriales de tonos tierra (colinas",
+        "florero seco",
+        "arcos de piedra",
+        "moda lino)",
+        "mucho aire",
+        "botones verde musgo píldora",
+        "acentos terracota en gráficos"
+      ]
+    },
+    "screenshots": [
+      "decks/botanical/01-portada.png",
+      "decks/botanical/07-embed-demo.png",
+      "decks/botanical/14-equipo.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  },
+  {
+    "id": "neon-wave",
+    "title": "Neon Wave",
+    "author": "Community",
+    "category": "Community",
+    "tags": [
+      "synthwave",
+      "neon",
+      "oscuro",
+      "glow"
+    ],
+    "slideCount": 20,
+    "prompt": null,
+    "structure": [
+      {
+        "type": "chart-donut",
+        "summary": "donuts"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (3 fotos)"
+      },
+      {
+        "type": "venn",
+        "summary": "Venn"
+      },
+      {
+        "type": "market-size",
+        "summary": "TAM/SAM/SOM"
+      },
+      {
+        "type": "form",
+        "summary": "formulario con foto"
+      },
+      {
+        "type": "quiz",
+        "summary": "quiz"
+      },
+      {
+        "type": "agenda",
+        "summary": "agenda \"What we'll cover\""
+      },
+      {
+        "type": "feature-grid",
+        "summary": "titular + grilla de fotos"
+      },
+      {
+        "type": "video",
+        "summary": "video"
+      },
+      {
+        "type": "statement",
+        "summary": "statement sobre foto"
+      },
+      {
+        "type": "chart-line",
+        "summary": "gráficos de línea"
+      },
+      {
+        "type": "process",
+        "summary": "How it works (4 fotos)"
+      },
+      {
+        "type": "pricing-table",
+        "summary": "Compare plans"
+      },
+      {
+        "type": "testimonials",
+        "summary": "testimonios 2x2"
+      },
+      {
+        "type": "embed",
+        "summary": "embed \"Test it yourself\""
+      },
+      {
+        "type": "map",
+        "summary": "mapa"
+      },
+      {
+        "type": "chart-funnel",
+        "summary": "embudo"
+      },
+      {
+        "type": "closing",
+        "summary": "Thank you"
+      },
+      {
+        "type": "gallery-accordion",
+        "summary": "galería expandible"
+      },
+      {
+        "type": "problem-stats",
+        "summary": "stats sobre fotos"
+      }
+    ],
+    "style": {
+      "palette": [
+        "#140A2E",
+        "#1E1040",
+        "#00E5FF",
+        "#FF2BD6",
+        "#A64FD1",
+        "#D8CCF2"
+      ],
+      "fonts": "display geométrica tecno (tipo Orbitron / Audiowide) con glow para titulares; sans redondeada para cuerpo; versalitas cian para eyebrows.",
+      "traits": [
+        "synthwave/retrowave: titulares con resplandor (text-shadow) rosa",
+        "marcos con borde magenta luminoso",
+        "fotos de ciudad tropical con duotono púrpura-rosa",
+        "gráficos en cian/magenta",
+        "comillas magenta",
+        "numeración 01-05 púrpura"
+      ]
+    },
+    "screenshots": [
+      "decks/neon-wave/01-donuts.png",
+      "decks/neon-wave/07-agenda.png",
+      "decks/neon-wave/14-testimonios.png"
+    ],
+    "url": "https://faces.app/yito/templates?template-source=community"
+  }
+]
