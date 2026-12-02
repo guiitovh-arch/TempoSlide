@@ -1,11 +1,11 @@
 // Presentaciones grupales: compartir, miembros, presentadores y reparto de diapositivas.
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Share2, Link2, Copy, X, UserMinus, LogOut, Plus, Trash2, Users } from 'lucide-react';
+import { Share2, Link2, Copy, X, UserMinus, LogOut, Plus, Trash2, Users, UserPlus } from 'lucide-react';
 import { Modal } from './Org.jsx';
 import { useAuth } from './supabase.js';
 import { fmt, requiredPpm } from './lib.js';
-import { createInvite, listInvites, revokeInvite, acceptInvite, memberEmails, removeMember, addPresenter, updatePresenter, deletePresenter } from './store.js';
+import { createInvite, invitePresenter, listInvites, revokeInvite, acceptInvite, memberEmails, removeMember, addPresenter, updatePresenter, deletePresenter } from './store.js';
 
 const COLORS = ['#7c3ec3', '#ff795f', '#397449', '#d08a17', '#175bcc', '#c43c32', '#0f8b8d', '#b5487b'];
 export const presenterColor = (deck, id) => COLORS[Math.max(0, deck.presenters.findIndex((p) => p.id === id)) % COLORS.length];
@@ -54,6 +54,7 @@ export function ShareModal({ deck, onClose, onChanged }) {
           {invites?.map((i) => (
             <div key={i.token} className="invite">
               <Link2 size={14} /><code>{url(i.token).replace(/^https?:\/\//, '')}</code>
+              {i.presenter_id && <span className="tag">para {presenterName(deck, i.presenter_id) || 'un presentador'}</span>}
               <small className="muted">caduca el {new Date(i.expires_at).toLocaleDateString('es')}</small>
               <button className="btn ghost small" onClick={() => copy(i.token)}><Copy size={13} /> {copied === i.token ? 'Copiado' : 'Copiar'}</button>
               <button className="icon-btn" title="Revocar enlace" aria-label="Revocar enlace" onClick={() => run(async () => { await revokeInvite(i.token); setInvites(await listInvites(deck.id)); })}><X size={14} /></button>
@@ -79,17 +80,29 @@ export function ShareModal({ deck, onClose, onChanged }) {
   );
 }
 
-// Presentadores: con cuenta (miembros) o solo un nombre. Resumen por persona.
+// Presentadores: con cuenta (se unen con un enlace y toman el nombre de su cuenta) o solo un nombre (sin cuenta).
+const inviteUrl = (t) => `${location.origin}/unirse/${t}`;
 export function PresentersPanel({ deck, slides, onChanged }) {
   const [name, setName] = useState('');
   const [err, setErr] = useState('');
+  const [invites, setInvites] = useState([]);
+  const [copied, setCopied] = useState('');
+  const online = deck.members.length > 0; // con cuenta (en el modo invitado no hay enlaces)
+  const loadInvites = () => deck.isOwner && online && listInvites(deck.id).then(setInvites).catch(() => {});
+  useEffect(() => { loadInvites(); }, [deck.id, deck.presenters.length]);
+  const copy = async (token, key) => { await navigator.clipboard.writeText(inviteUrl(token)).catch(() => {}); setCopied(key); setTimeout(() => setCopied(''), 2500); };
   const run = async (fn) => { setErr(''); try { await fn(); onChanged(); } catch (e) { setErr(e.message); } };
+  const pending = (pid) => invites.find((i) => i.presenter_id === pid);
   const linkable = deck.members.filter((m) => !deck.presenters.some((p) => p.user_id === m.user_id));
   const rows = [...deck.presenters.map((p) => ({ ...p })), { id: null, name: 'Sin asignar' }].map((p) => {
     const ss = slides.filter((s) => (deck.presenterOf?.[s.index] ?? null) === p.id && !s.omitted);
     const sec = ss.reduce((a, s) => a + s.plan, 0);
     const words = ss.filter((s) => s.words && s.plan).reduce((a, s) => a + s.words, 0);
     return { ...p, count: ss.length, sec, ppm: requiredPpm(words, ss.filter((s) => s.words && s.plan).reduce((a, s) => a + s.plan, 0)) };
+  });
+  const invite = () => run(async () => {
+    const i = await invitePresenter(deck.id, name.trim() || `Invitado ${deck.presenters.filter((p) => !p.user_id).length + 1}`);
+    setName(''); await loadInvites(); copy(i.token, 'new');
   });
   return (
     <div className="card presenters">
@@ -101,23 +114,28 @@ export function PresentersPanel({ deck, slides, onChanged }) {
             <span className="muted small">{r.count} diapositiva{r.count === 1 ? '' : 's'} · {fmt(r.sec * 1000)}{r.ppm ? ` · ≈ ${r.ppm} ppm` : ''}</span>
             {r.id && (
               <span className="p-tools">
+                {r.user_id && <span className="tag" title="Vinculado a una cuenta del grupo: usa el nombre de su cuenta"><Users size={11} /> cuenta</span>}
+                {!r.user_id && deck.isOwner && online && (pending(r.id)
+                  ? <button className="btn ghost small" onClick={() => copy(pending(r.id).token, r.id)} title="Aún no se ha unido. Cuando entre con este enlace, tomará el nombre de su cuenta."><Link2 size={13} /> {copied === r.id ? 'Enlace copiado' : 'Invitación pendiente · copiar'}</button>
+                  : <button className="btn ghost small" onClick={() => run(async () => { const i = await createInvite(deck.id, r.id); await loadInvites(); copy(i.token, r.id); })} title="Crea un enlace para que esta persona se una con su cuenta"><UserPlus size={13} /> Invitar</button>)}
                 {deck.isOwner && !r.user_id && linkable.length > 0 && (
-                  <select value="" onChange={(e) => e.target.value && run(() => updatePresenter(deck.id, r.id, { user_id: e.target.value }))} aria-label={`Vincular ${r.name} a un miembro`}>
+                  <select value="" onChange={(e) => { const m = linkable.find((x) => x.user_id === e.target.value); if (m) run(() => updatePresenter(deck.id, r.id, { user_id: m.user_id, ...(m.name && { name: m.name.slice(0, 60) }) })); }} aria-label={`Vincular ${r.name} a un miembro`}>
                     <option value="">Vincular a…</option>{linkable.map((m) => <option key={m.user_id} value={m.user_id}>{m.name}</option>)}
                   </select>
                 )}
-                {r.user_id && <span className="tag" title="Vinculado a una cuenta del grupo"><Users size={11} /> cuenta</span>}
                 <button className="icon-btn" aria-label={`Quitar a ${r.name}`} onClick={() => confirm(`¿Quitar a ${r.name}? Sus diapositivas quedarán sin asignar.`) && run(() => deletePresenter(deck.id, r.id))}><Trash2 size={13} /></button>
               </span>
             )}
           </li>
         ))}
       </ul>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); const n = name.trim(); if (n) run(async () => { await addPresenter(deck.id, n); setName(''); }); }}>
-        <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre (p. ej. Laura)" maxLength={60} aria-label="Nuevo presentador" />
-        <button className="btn ghost small"><Plus size={14} /> Añadir presentador</button>
+      <form className="row add-presenter" onSubmit={(e) => { e.preventDefault(); const n = name.trim(); if (n) run(async () => { await addPresenter(deck.id, n); setName(''); }); }}>
+        <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder={deck.isOwner && online ? 'Nombre (opcional si invitas)' : 'Nombre (p. ej. Laura)'} maxLength={60} aria-label="Nuevo presentador" />
+        {deck.isOwner && online && <button type="button" className="btn primary small" onClick={invite} title="Crea un enlace: quien se una queda como presentador con el nombre de su cuenta"><Link2 size={14} /> {copied === 'new' ? 'Enlace copiado ✓' : 'Invitar con enlace'}</button>}
+        <button className="btn ghost small" disabled={!name.trim()} title="Para alguien que no usará TempoSlide: solo su nombre"><Plus size={14} /> Añadir sin cuenta</button>
         {linkable.filter((m) => m.name).map((m) => <button type="button" key={m.user_id} className="btn ghost small" onClick={() => run(() => addPresenter(deck.id, m.name, m.user_id))}><Plus size={13} /> {m.name}</button>)}
       </form>
+      {copied === 'new' && <p className="notice ok small">Enlace copiado. Envíalo por WhatsApp o correo: al entrar con su cuenta, quedará como presentador con su nombre.</p>}
       {err && <p className="err small">{err}</p>}
     </div>
   );

@@ -34,7 +34,7 @@ export default function Login() {
       <main className="login card">
         <span className="eyebrow">Tu cuenta</span>
         <h1>Entra y ensaya donde quieras.</h1>
-        <p className="muted">Guarda tus presentaciones y ensayos en la nube y retómalos desde cualquier dispositivo.</p>
+        <p className="muted">Crea tu cuenta gratis para empezar: tus presentaciones y ensayos quedan guardados en la nube y los retomas desde cualquier dispositivo.</p>
         {!auth.ready ? <p className="muted">Cargando…</p> : !auth.enabled ? (
           <p className="notice">Las cuentas aún no están activadas en este servidor. Puedes usar TempoSlide en <b>modo invitado</b>: tus datos se guardan en este navegador.</p>
         ) : state === 'sent' ? (
@@ -52,7 +52,7 @@ export default function Login() {
             {state && state !== 'sending' && <p className="err small">{state}</p>}
           </>
         )}
-        <Link to="/app" className="muted small center-block">Seguir como invitado →</Link>
+        {auth.ready && !auth.enabled && <Link to="/app" className="muted small center-block">Seguir como invitado →</Link>}
         <p className="muted small center">Al continuar aceptas los <Link to="/terminos">términos</Link> y la <Link to="/privacidad">política de privacidad</Link>.</p>
       </main>
     </div>

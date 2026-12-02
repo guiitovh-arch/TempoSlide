@@ -17,34 +17,49 @@ import Draft from './Draft.jsx';
 import { Events, EventDetail, SpeakersPage, PostersPage } from './Org.jsx';
 import Organizer from './Organizer.jsx';
 import { JoinPage } from './Group.jsx';
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from './supabase.js';
 import './styles.css';
+
+// La app exige cuenta (para saber quién la usa). Sin Supabase configurado (autoalojado) sigue el modo invitado.
+function RequireAuth({ children }) {
+  const auth = useAuth();
+  const loc = useLocation();
+  if (!auth.ready) return null;
+  if (auth.enabled && !auth.user) {
+    try { sessionStorage.setItem('ts-next', loc.pathname + loc.search); } catch {}
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+}
+const guard = (el) => <RequireAuth>{el}</RequireAuth>;
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/app" element={<Dashboard />} />
-      <Route path="/app/cuenta" element={<Account />} />
-      <Route path="/app/ensayos" element={<Rehearsals />} />
-      <Route path="/app/analizador" element={<Analyzer />} />
-      <Route path="/app/presentaciones" element={<Library />} />
-      <Route path="/app/crear" element={<Create />} />
-      <Route path="/app/crear/:id" element={<Draft />} />
-      <Route path="/app/eventos" element={<Events />} />
-      <Route path="/app/eventos/:id" element={<EventDetail />} />
-      <Route path="/app/organizador" element={<Organizer />} />
-      <Route path="/app/ponentes" element={<SpeakersPage />} />
-      <Route path="/app/posters" element={<PostersPage />} />
-      <Route path="/app/temporizador" element={<Timer />} />
-      <Route path="/app/planes" element={<Plans />} />
+      <Route path="/app" element={guard(<Dashboard />)} />
+      <Route path="/app/cuenta" element={guard(<Account />)} />
+      <Route path="/app/ensayos" element={guard(<Rehearsals />)} />
+      <Route path="/app/analizador" element={guard(<Analyzer />)} />
+      <Route path="/app/presentaciones" element={guard(<Library />)} />
+      <Route path="/app/crear" element={guard(<Create />)} />
+      <Route path="/app/crear/:id" element={guard(<Draft />)} />
+      <Route path="/app/eventos" element={guard(<Events />)} />
+      <Route path="/app/eventos/:id" element={guard(<EventDetail />)} />
+      <Route path="/app/organizador" element={guard(<Organizer />)} />
+      <Route path="/app/ponentes" element={guard(<SpeakersPage />)} />
+      <Route path="/app/posters" element={guard(<PostersPage />)} />
+      <Route path="/app/temporizador" element={guard(<Timer />)} />
+      <Route path="/app/planes" element={guard(<Plans />)} />
       <Route path="/login" element={<Login />} />
       <Route path="/unirse/:token" element={<JoinPage />} />
       <Route path="/universidades" element={<Universities />} />
       <Route path="/privacidad" element={<Privacy />} />
       <Route path="/terminos" element={<Terms />} />
-      <Route path="/app/deck/:id" element={<Deck />} />
-      <Route path="/present/:id" element={<Present />} />
-      <Route path="/audience/:id" element={<Audience />} />
+      <Route path="/app/deck/:id" element={guard(<Deck />)} />
+      <Route path="/present/:id" element={guard(<Present />)} />
+      <Route path="/audience/:id" element={guard(<Audience />)} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   </BrowserRouter>

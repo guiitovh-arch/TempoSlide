@@ -50,7 +50,7 @@ function assemble(row, slides, members, presenters, rehearsals, me) {
     skipped: at((s) => s.omitted, false), presenterOf: at((s) => s.presenter_id, null),
     notesMeta: at((s) => ({ by: s.notes_updated_by, at: s.notes_updated_at }), null),
     members: members.map(({ user_id, role, name, avatar_url }) => ({ user_id, role, name, avatar_url })),
-    presenters: presenters.map(({ id, name, user_id }) => ({ id, name, user_id })),
+    presenters: presenters.map(({ id, name, user_id }) => ({ id, user_id, name: (user_id && members.find((m) => m.user_id === user_id)?.name) || name })),
     sessions: mine,
     groupSessions: rehearsals.map((x) => ({ ...x.data, userId: x.user_id })).sort((a, b) => a.at.localeCompare(b.at)),
     _rows: slides.map((x) => x.idx), // filas que existen en la base de datos
@@ -267,9 +267,15 @@ export async function updatePart(deckId, idx, patch) {
 export const deletePart = async (deckId, idx) => must(await (await supabase()).from('slides').delete().eq('deck_id', deckId).eq('idx', idx));
 
 // ─── Grupos: miembros, invitaciones y presentadores ──────────────────────────
-export async function createInvite(deckId) {
+export async function createInvite(deckId, presenterId = null) {
   const r = await remote();
-  return must(await r.sb.from('deck_invites').insert({ deck_id: deckId }).select().single());
+  return must(await r.sb.from('deck_invites').insert({ deck_id: deckId, presenter_id: presenterId }).select().single());
+}
+// Presentador «pendiente» + enlace: quien se una queda vinculado a él con el nombre de su cuenta.
+export async function invitePresenter(deckId, name) {
+  const r = await remote();
+  const p = must(await r.sb.from('deck_presenters').insert({ deck_id: deckId, name }).select('id').single());
+  return createInvite(deckId, p.id);
 }
 export const listInvites = async (deckId) => must(await (await supabase()).from('deck_invites').select('*').eq('deck_id', deckId).eq('revoked', false).gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }));
 export const revokeInvite = async (token) => must(await (await supabase()).from('deck_invites').update({ revoked: true }).eq('token', token));
