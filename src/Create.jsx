@@ -1,16 +1,20 @@
 // Crear presentación desde una plantilla: el usuario elige plantilla + escribe el encargo;
 // el servidor arma el prompt final (plantilla.prompt + encargo) y lo pasa al proveedor de IA (/api/generate).
-// Catálogo: src/templates/slides.json → [{ id, title, category, description, prompt, template, preview? }]
-//   prompt   = instrucciones de la plantilla (texto tal cual lo da la fuente)
-//   template = HTML/CSS de la plantilla (o referencia a su archivo)
-//   preview  = URL de una miniatura (opcional)
-import { useState } from 'react';
-import { Wand2 } from 'lucide-react';
+// Catálogo: src/templates/slides.json (80 plantillas de Open Design · Comunidad · Slides, licencia MIT).
+//   title/description/category en español para la interfaz; *_en y prompt tal cual vienen de la fuente.
+//   template/preview → archivos estáticos en public/templates/<id>/ (con su LICENSE cuando la trae).
+import { useEffect, useRef, useState } from 'react';
+import { Wand2, ExternalLink } from 'lucide-react';
 import { AppNav } from './Dashboard.jsx';
 import TEMPLATES from './templates/slides.json';
 
 export default function Create() {
   const [pick, setPick] = useState(null);
+  const [cat, setCat] = useState('');
+  const form = useRef(null);
+  useEffect(() => { if (pick) form.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [pick]);
+  const cats = [...new Set(TEMPLATES.map((t) => t.category))].sort((a, b) => a.localeCompare(b, 'es'));
+  const shown = cat ? TEMPLATES.filter((t) => t.category === cat) : TEMPLATES;
   const [brief, setBrief] = useState({ topic: '', audience: '', minutes: 10, slides: 10 });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -33,8 +37,13 @@ export default function Create() {
         <h1>Empieza desde una plantilla</h1>
         <p className="muted">Elige un estilo, cuéntanos de qué va tu charla y generamos las diapositivas con sus notas para el teleprompter.</p>
         {TEMPLATES.length === 0 ? <p className="card muted">Aún no hay plantillas cargadas.</p> : (
+          <>
+          <div className="row tags tpl-cats">
+            <button className={`tag ${!cat ? 'on' : ''}`} onClick={() => setCat('')}>Todas ({TEMPLATES.length})</button>
+            {cats.map((c) => <button key={c} className={`tag ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}
+          </div>
           <div className="tpl-grid">
-            {TEMPLATES.map((t) => (
+            {shown.map((t) => (
               <button key={t.id} className={`tpl card ${pick?.id === t.id ? 'on' : ''}`} onClick={() => setPick(t)} aria-pressed={pick?.id === t.id}>
                 {t.preview ? <img src={t.preview} alt="" loading="lazy" /> : <span className="tpl-ph"><Wand2 size={22} /></span>}
                 <b>{t.title}</b>
@@ -42,10 +51,12 @@ export default function Create() {
               </button>
             ))}
           </div>
+          </>
         )}
         {pick && (
-          <form className="card tpl-form" onSubmit={generate}>
-            <h3>{pick.title}</h3>
+          <form ref={form} className="card tpl-form" onSubmit={generate}>
+            <div className="row between"><h3>{pick.title}</h3><a className="btn ghost small" href={pick.template} target="_blank" rel="noopener"><ExternalLink size={14} /> Ver plantilla</a></div>
+            <small className="muted">Plantilla de {pick.author} vía Open Design · licencia MIT</small>
             <label>¿De qué trata tu presentación?<textarea className="text-input" rows={4} required value={brief.topic} onChange={set('topic')} placeholder="Ej.: Defensa de mi TFM sobre energías renovables en zonas rurales" /></label>
             <label>¿Para quién?<input className="text-input" value={brief.audience} onChange={set('audience')} placeholder="Tribunal académico, clientes, clase…" /></label>
             <div className="row">

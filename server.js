@@ -39,17 +39,30 @@ app.post('/api/convert', upload.single('file'), async (req, res) => {
 
 // Generar presentación desde plantilla. Devolverá { title, slides: [{ title, html, notes }] }.
 const TEMPLATES = JSON.parse(await fs.readFile(new URL('./src/templates/slides.json', import.meta.url), 'utf8'));
+export function buildPrompt(t, { topic, audience, minutes, slides }) {
+  return [
+    `Plantilla: "${t.title_en}". Su brief original (solo como referencia de estilo, estructura y nivel; su tema de ejemplo NO es el tema real):`,
+    t.prompt,
+    '---',
+    `Tema real: ${String(topic).slice(0, 4000)}`,
+    `Audiencia: ${String(audience || 'general').slice(0, 300)}`,
+    `Duración: ${+minutes || 10} min · ${+slides || 10} diapositivas.`,
+    'No hagas preguntas: si falta algo, asume lo razonable. Escribe todo en español.',
+    'Usa el sistema visual de la plantilla (HTML adjunto). Devuelve solo JSON: {"title": string, "slides": [{"title": string, "html": string, "notes": string}]}, donde notes es el guion del orador para el teleprompter, ajustado al tiempo de cada diapositiva.',
+  ].join('\n');
+}
 app.post('/api/generate', express.json({ limit: '50kb' }), async (req, res) => {
-  const { templateId, topic, audience, minutes, slides } = req.body || {};
-  const t = TEMPLATES.find((x) => x.id === templateId);
+  const t = TEMPLATES.find((x) => x.id === req.body?.templateId);
   if (!t) return res.status(404).json({ error: 'Plantilla no encontrada' });
-  if (!topic?.trim()) return res.status(400).json({ error: 'Falta el tema' });
-  const prompt = `${t.prompt}\n\n---\nTema: ${String(topic).slice(0, 4000)}\nAudiencia: ${String(audience || 'general').slice(0, 300)}\nDuración: ${+minutes || 10} min · ${+slides || 10} diapositivas.\nIncluye notas del orador por diapositiva para leer en el teleprompter.`;
-  // ponytail: sin proveedor de IA todavía; aquí irá la llamada (prompt + t.template) cuando se añada la API key.
+  if (!req.body.topic?.trim()) return res.status(400).json({ error: 'Falta el tema' });
+  const prompt = buildPrompt(t, req.body);
+  // ponytail: sin proveedor de IA todavía. Al añadirlo: enviar prompt + el HTML de public${t.template} y validar el JSON devuelto.
   if (!process.env.AI_API_KEY) return res.status(501).json({ error: 'La generación con IA aún no está activada.', prompt });
   res.status(501).json({ error: 'Proveedor de IA sin implementar.' });
 });
 
+// Plantillas de terceros (con scripts): origen opaco para que no puedan leer la sesión de TempoSlide.
+app.use('/templates', (_req, res, next) => { res.set('Content-Security-Policy', 'sandbox allow-scripts allow-popups'); next(); });
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 // Config pública del cliente (la anon key de Supabase es pública; la seguridad la da RLS).
 app.get('/api/config', (_req, res) => res.json({ supabaseUrl: process.env.SUPABASE_URL || null, supabaseAnonKey: process.env.SUPABASE_ANON_KEY || null }));

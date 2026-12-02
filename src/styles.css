@@ -753,5 +753,7 @@ h4.mt { margin: 6px 0 0; font-family: var(--display); }
 .tpl { display: grid; gap: 6px; text-align: left; cursor: pointer; border: 0; font: inherit; color: inherit; }
 .tpl img, .tpl-ph { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: var(--soft); display: grid; place-items: center; }
 .tpl.on { box-shadow: 0 0 0 2px var(--plum); }
+.tpl-cats { margin-top: 14px; flex-wrap: wrap; gap: 6px; } .tpl-cats .tag { margin: 0; padding: 5px 12px; font-size: .85rem; border: 0; cursor: pointer; } .tpl-cats .tag.on { background: var(--plum); color: #fff; }
+.tpl b { line-height: 1.25; }
 .tpl-form { display: grid; gap: 12px; max-width: 640px; }
 .tpl-form label { display: grid; gap: 4px; }
