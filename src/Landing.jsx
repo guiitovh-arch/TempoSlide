@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fmt } from './lib.js';
 import Demo from './Demo.jsx';
@@ -18,17 +18,17 @@ export function ThemeToggle() {
 }
 
 // Logo A2 · diapositiva-cronómetro (SVG, igual en todos los sistemas). public/favicon.svg es el mismo dibujo.
-export const LogoMark = ({ size = 32 }) => (
+export const LogoMark = ({ size = 32 }) => { const g = useId(); return (
   <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className="logo-mark">
-    <defs><linearGradient id="ts-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3D1E39" /><stop offset="1" stopColor="#FF8A72" /></linearGradient></defs>
-    <rect width="64" height="64" rx="16" fill="url(#ts-g)" />
+    <defs><linearGradient id={g} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3D1E39" /><stop offset="1" stopColor="#FF8A72" /></linearGradient></defs>
+    <rect width="64" height="64" rx="16" fill={`url(#${g})`} />
     <rect x="27" y="10" width="10" height="4.5" rx="2.25" fill="#fff" />
     <rect x="30.5" y="13" width="3" height="6" fill="#fff" />
     <rect x="11" y="19" width="42" height="30" rx="6" fill="none" stroke="#fff" strokeWidth="4" />
     <path d="M32 34 L40.5 27.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
     <circle cx="32" cy="34" r="3.6" fill="#fff" />
   </svg>
-);
+); }; // id único: puede haber varios logos en la página (menú lateral + barra móvil)
 
 export const Logo = ({ to = '/' }) => (
   <Link to={to} className="logo" aria-label="TempoSlide">

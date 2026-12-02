@@ -3,6 +3,13 @@
 // Las diapositivas se dibujan en HTML con unidades cqw (relativas al ancho): se ven igual en miniatura y en pantalla completa.
 
 export const FONTS = {
+  'Bricolage Grotesque': "'Bricolage Grotesque', system-ui, sans-serif",
+  'Host Grotesk': "'Host Grotesk', system-ui, sans-serif",
+  'Schibsted Grotesk': "'Schibsted Grotesk', system-ui, sans-serif",
+  'Epilogue': "'Epilogue', system-ui, sans-serif",
+  'Unbounded': "'Unbounded', system-ui, sans-serif",
+  'Gloock': "'Gloock', Georgia, serif",
+  'Young Serif': "'Young Serif', Georgia, serif",
   'Fraunces': "'Fraunces', Georgia, serif",
   'DM Serif Display': "'DM Serif Display', Georgia, serif",
   'Space Grotesk': "'Space Grotesk', system-ui, sans-serif",
@@ -14,12 +21,13 @@ export const FONTS = {
 };
 
 export const THEMES = [
-  { id: 'tinta', name: 'Tinta', desc: 'Editorial y sobria: papel crema, serif grande y un rojo de imprenta.', bg: '#f4efe6', ink: '#1d1a17', accent: '#c8361f', display: 'Fraunces', body: 'Inter', orn: 'rule' },
-  { id: 'noche', name: 'Noche', desc: 'Fondo profundo y un acento menta. Para charlas técnicas y defensas.', bg: '#10172a', ink: '#eef2ff', accent: '#5eead4', display: 'Space Grotesk', body: 'Inter', orn: 'grid' },
-  { id: 'plano', name: 'Plano', desc: 'Blanco, limpio y directo. Funciona con cualquier tema.', bg: '#ffffff', ink: '#1f2937', accent: '#2563eb', display: 'Manrope', body: 'Inter', orn: 'none' },
-  { id: 'neon', name: 'Neón', desc: 'Negro con magenta eléctrico y tipografía rotunda. Para lanzar algo.', bg: '#0b0b0f', ink: '#fafafa', accent: '#ff2e93', display: 'Archivo Black', body: 'Space Grotesk', orn: 'glow', upper: true },
+  { id: 'crepusculo', name: 'Crepúsculo', desc: 'Degradado de azul noche a arena con textura braille. Sobria y elegante, para cualquier charla profesional.', bg: '#28344F', ink: '#F4EFE8', accent: '#E3C48E', display: 'Host Grotesk', body: 'Host Grotesk', orn: 'braille', light: true },
+  { id: 'tinta', name: 'Tinta', desc: 'Editorial y sobria: papel crema, serif grande y un rojo de imprenta.', bg: '#f4efe6', ink: '#1d1a17', accent: '#c8361f', display: 'Gloock', body: 'Host Grotesk', orn: 'rule' },
+  { id: 'noche', name: 'Noche', desc: 'Fondo profundo y un acento menta. Para charlas técnicas y defensas.', bg: '#10172a', ink: '#eef2ff', accent: '#5eead4', display: 'Bricolage Grotesque', body: 'Host Grotesk', orn: 'grid' },
+  { id: 'plano', name: 'Plano', desc: 'Blanco, limpio y directo. Funciona con cualquier tema.', bg: '#ffffff', ink: '#1f2937', accent: '#2563eb', display: 'Schibsted Grotesk', body: 'Inter', orn: 'none' },
+  { id: 'neon', name: 'Neón', desc: 'Negro con magenta eléctrico y tipografía rotunda. Para lanzar algo.', bg: '#0b0b0f', ink: '#fafafa', accent: '#ff2e93', display: 'Unbounded', body: 'Host Grotesk', orn: 'glow' },
   { id: 'cuaderno', name: 'Cuaderno', desc: 'Como tus apuntes: cuadrícula suave y letra a mano. Ideal para clase.', bg: '#fbf8f1', ink: '#1e3a5f', accent: '#f97316', display: 'Kalam', body: 'Manrope', orn: 'paper' },
-  { id: 'taller', name: 'Taller', desc: 'Tonos tierra y serif clásica. Cálida, para historias y proyectos.', bg: '#efe6d8', ink: '#3b2a1e', accent: '#6b7f3a', display: 'DM Serif Display', body: 'Manrope', orn: 'blob' },
+  { id: 'taller', name: 'Taller', desc: 'Tonos tierra y serif clásica. Cálida, para historias y proyectos.', bg: '#efe6d8', ink: '#3b2a1e', accent: '#6b7f3a', display: 'Young Serif', body: 'Epilogue', orn: 'blob' },
   { id: 'terminal', name: 'Terminal', desc: 'Verde sobre negro y monoespaciada. Para devs y demos.', bg: '#0a0f0a', ink: '#d1fae5', accent: '#22c55e', display: 'JetBrains Mono', body: 'JetBrains Mono', orn: 'grid' },
   { id: 'limon', name: 'Limón', desc: 'Amarillo intenso y negro. Imposible no mirarla.', bg: '#ffe14d', ink: '#111111', accent: '#111111', display: 'Archivo Black', body: 'Manrope', orn: 'dots', upper: true },
 ];
@@ -84,7 +92,7 @@ export function HtmlSlide({ theme, slide, className = '' }) {
   const t = { ...base, ...theme };
   const style = { '--hs-bg': t.bg, '--hs-ink': t.ink, '--hs-accent': t.accent, '--hs-display': FONTS[t.display] || t.display, '--hs-body': FONTS[t.body] || t.body };
   return (
-    <div className={`hs hs-${base.orn}${base.upper ? ' hs-upper' : ''} ${className}`} style={style}>
+    <div className={`hs hs-${base.orn}${base.upper ? ' hs-upper' : ''}${base.light ? ' hs-light' : ''} ${className}`} style={style}>
       {slide && <Body layout={slide.layout} f={slide.f || {}} />}
     </div>
   );

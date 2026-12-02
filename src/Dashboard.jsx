@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, ChevronDown, Wand2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, Wand2 } from 'lucide-react';
 import { fmt, markedTimes } from './lib.js';
 import { listDecks, listLocalDecks, createDeck, updateDeck, importLocalDecks, clearPdfCache, retryPendingAudio, pendingAudioCount } from './store.js';
 import { supabase, useAuth, userName, userPrefs, PLAN } from './supabase.js';
@@ -46,56 +46,24 @@ const link = ([to, t, I]) => <NavLink key={to} to={to} end={to === '/app'}><I si
 const MAIN_LINKS = [['/app', 'Inicio', Home], ['/app/analizador', 'Analizador', Gauge], ['/app/presentaciones', 'Presentaciones', FolderOpen], ['/app/crear', 'Crear', Wand2], ['/app/ensayos', 'Ensayos', History]];
 const ORG_LINKS = [['/app/eventos', 'Eventos', CalendarDays], ['/app/organizador', 'Organizador', CalendarRange], ['/app/ponentes', 'Ponentes', Users], ['/app/posters', 'Pósteres', LayoutGrid]];
 
-// «Organizar ▾»: desplegable por debajo de 1280 px; se abre con clic o teclado y se cierra con Esc o al salir.
-function OrgDropdown() {
-  const loc = useLocation();
-  const active = ORG_LINKS.some(([to]) => loc.pathname.startsWith(to));
-  const ref = useRef(null);
-  useEffect(() => {
-    const k = (e) => { if (e.key === 'Escape' && ref.current?.open) { ref.current.open = false; ref.current.querySelector('summary').focus(); } };
-    const out = (e) => { if (ref.current?.open && !ref.current.contains(e.target)) ref.current.open = false; };
-    document.addEventListener('keydown', k); document.addEventListener('mousedown', out);
-    return () => { document.removeEventListener('keydown', k); document.removeEventListener('mousedown', out); };
-  }, []);
-  return (
-    <details ref={ref} className={`org-drop ${active ? 'active' : ''}`} onClick={(e) => e.target.closest('a') && ref.current.removeAttribute('open')}>
-      <summary>Organizar <ChevronDown size={14} /></summary>
-      <div className="menu-pop card">{ORG_LINKS.map(link)}</div>
-    </details>
-  );
-}
-
-// La barra mide lo que ocupa y se compacta por niveles hasta caber (nunca se solapa):
-// 0 completa · 1 sin iconos · 2 «Organizar ▾» y sin nombre junto al avatar · 3 menú lateral.
+// Menú lateral fijo en escritorio; en móvil, barra superior con menú desplegable.
 export function AppNav() {
-  const [lvl, setLvl] = useState(0);
-  const [, remeasure] = useState(0);
-  const nav = useRef(null), links = useRef(null), right = useRef(null);
-  useLayoutEffect(() => {
-    const n = nav.current, l = links.current;
-    if (!n || !l || lvl >= 3) return;
-    const kids = [...l.children].filter((c) => getComputedStyle(c).display !== 'none');
-    const need = kids.reduce((a, c) => a + c.getBoundingClientRect().width, 0) + 2 * Math.max(0, kids.length - 1) + 16;
-    const logo = n.firstElementChild.getBoundingClientRect().width;
-    const avail = n.clientWidth - parseFloat(getComputedStyle(n).paddingLeft) - parseFloat(getComputedStyle(n).paddingRight) - logo - right.current.getBoundingClientRect().width - 48; // huecos entre bloques + margen de seguridad
-    if (need > avail) setLvl(lvl + 1);
-  });
-  useEffect(() => {
-    let w = 0;
-    const ro = new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - w) > 1) { w = e.contentRect.width; setLvl(0); remeasure((x) => x + 1); } });
-    ro.observe(nav.current);
-    return () => ro.disconnect();
-  }, []);
   return (
-    <nav ref={nav} className={`nav wrap app-nav lvl-${lvl}`}>
-      <Logo to="/app" />
-      <div ref={links} className="nav-links app-links">
-        {MAIN_LINKS.map(link)}
-        <span className="org-pill">{ORG_LINKS.map(link)}</span>
-        <OrgDropdown />
-      </div>
-      <div ref={right} className="row nav-right"><ThemeToggle /><MobileMenu>{MAIN_LINKS.map(link)}<hr />{ORG_LINKS.map(link)}</MobileMenu><UserMenu /></div>
-    </nav>
+    <>
+      <aside className="side-nav">
+        <Logo to="/app" />
+        <nav className="side-links">
+          {MAIN_LINKS.map(link)}
+          <span className="side-label">Organizar</span>
+          {ORG_LINKS.map(link)}
+        </nav>
+        <div className="side-foot"><UserMenu /><ThemeToggle /></div>
+      </aside>
+      <nav className="nav wrap app-nav">
+        <Logo to="/app" />
+        <div className="row nav-right"><ThemeToggle /><MobileMenu>{MAIN_LINKS.map(link)}<hr />{ORG_LINKS.map(link)}</MobileMenu><UserMenu /></div>
+      </nav>
+    </>
   );
 }
 
