@@ -8,7 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Play, Plus, Copy, Trash2, ChevronUp, ChevronDown, X, Sparkles, Palette, Type, ImagePlus } from 'lucide-react';
 import { getDeck, updateDeck } from './store.js';
 import { forgetPdf } from './Slide.jsx';
-import { HtmlSlide, THEMES, LAYOUTS, FONTS, newSlide, themeById, imageToDataUrl } from './design.jsx';
+import { HtmlSlide, THEMES, LAYOUTS, FONTS, newSlide, themeById, slideTheme, imageToDataUrl } from './design.jsx';
 
 // Arrays por diapositiva que hay que reordenar junto a las diapositivas, con su valor por defecto.
 const PER_SLIDE = { notes: '', plan: null, types: null, skipped: false, presenterOf: null };
@@ -56,6 +56,7 @@ export default function Editor() {
   const [d, setD] = useState(null);
   const [sel, setSel] = useState(0);
   const [tab, setTab] = useState('contenido');
+  const [scope, setScope] = useState('slide'); // Diseño: cambia esta diapositiva o toda la presentación
   const [picker, setPicker] = useState(false);
   const [saved, setSaved] = useState('');
   const [chat, setChat] = useState({ text: '', msg: '', busy: false });
@@ -101,10 +102,17 @@ export default function Editor() {
   const dup = (i) => { const l = [...indexed]; l.splice(i + 1, 0, [{ ...doc.slides[i], id: newSlide('idea').id }, i]); restructure(l, i + 1); };
   const del = (i) => { if (n > 1) restructure(indexed.filter((_, j) => j !== i), i - (i === n - 1 ? 1 : 0)); };
   const move = (from, to) => { if (to < 0 || to >= n || from === to) return; const l = [...indexed]; const [x] = l.splice(from, 1); l.splice(to, 0, x); restructure(l, to); };
-  const setField = (k, v) => commit({ ...d, doc: { ...doc, slides: doc.slides.map((s, i) => (i === sel ? { ...s, f: { ...s.f, [k]: v } } : s)) } });
+  const setFieldAt = (at, k, v) => commit({ ...d, doc: { ...doc, slides: doc.slides.map((s, i) => (i === at ? { ...s, f: { ...s.f, [k]: v } } : s)) } });
+  const setField = (k, v) => setFieldAt(sel, k, v);
   const setLayout = (layout) => commit({ ...d, doc: { ...doc, slides: doc.slides.map((s, i) => (i === sel ? { ...s, layout } : s)) } });
-  const setTheme = (patch) => commit({ ...d, doc: { ...doc, theme: { ...doc.theme, ...patch } } });
+  // Diseño por diapositiva (slide.theme) o para todas (doc.theme, y se quitan esos ajustes de cada diapositiva).
+  const setTheme = (patch) => commit(scope === 'slide'
+    ? { ...d, doc: { ...doc, slides: doc.slides.map((s, i) => (i === sel ? { ...s, theme: { ...s.theme, ...patch } } : s)) } }
+    : { ...d, doc: { theme: { ...doc.theme, ...patch }, slides: doc.slides.map(({ theme, ...s }) => { const rest = Object.fromEntries(Object.entries(theme || {}).filter(([k]) => !(k in patch) && !('id' in patch))); return Object.keys(rest).length ? { ...s, theme: rest } : s; }) } });
   const pickTheme = (t) => setTheme({ id: t.id, bg: t.bg, ink: t.ink, accent: t.accent, display: t.display, body: t.body });
+  const ownStyle = !!cur?.theme;
+  const resetSlide = () => commit({ ...d, doc: { ...doc, slides: doc.slides.map(({ theme, ...s }, i) => (i === sel ? s : { ...s, ...(theme && { theme }) })) } });
+  const eff = slideTheme(doc.theme, scope === 'slide' ? cur : null);
   const setNote = (v) => commit({ ...d, notes: Array.from({ length: n }, (_, i) => (i === sel ? v : d.notes[i] || '')) });
   const select = (i, scroll) => { setSel(i); if (scroll) stack.current?.children[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   const present = async () => { await flush(); nav(`/present/${id}?prompter=1`); };
@@ -134,7 +142,7 @@ export default function Editor() {
             onClick={() => select(i, true)} onDragStart={() => setDrag(i)} onDragEnd={() => setDrag(null)}
             onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag != null) move(drag, i); setDrag(null); }}
             aria-label={`Diapositiva ${i + 1}`}>
-            <b>{i + 1}</b><HtmlSlide theme={doc.theme} slide={s} />
+            <span className="ed-num">{i + 1}</span><span className="ed-mini"><HtmlSlide theme={doc.theme} slide={s} /></span>
           </button>
         ))}
         <button className="btn ghost small full" onClick={() => setPicker(true)}><Plus size={14} /> Añadir diapositiva</button>
@@ -152,7 +160,7 @@ export default function Editor() {
                 <button className="icon-btn" onClick={() => del(i)} disabled={n === 1} aria-label="Borrar"><Trash2 size={14} /></button>
               </div>
             )}
-            <HtmlSlide theme={doc.theme} slide={s} />
+            <HtmlSlide theme={doc.theme} slide={s} onEdit={(k, v) => setFieldAt(i, k, v)} />
           </div>
         ))}
         <button className="ed-add" onClick={() => { setSel(n - 1); setPicker(true); }}><Plus size={16} /> Añadir diapositiva</button>
@@ -174,10 +182,15 @@ export default function Editor() {
 
         {tab === 'diseno' && (
           <div className="ed-pane">
+            <div className="seg ed-scope">
+              <button className={scope === 'slide' ? 'on' : ''} onClick={() => setScope('slide')}>Diapositiva {sel + 1}</button>
+              <button className={scope === 'all' ? 'on' : ''} onClick={() => setScope('all')}>Todas</button>
+            </div>
+            {scope === 'slide' && ownStyle && <p className="small muted">Esta diapositiva tiene su propio estilo. <button className="link-btn" onClick={resetSlide}>Volver al de la presentación</button></p>}
             <h4>Tema</h4>
             <div className="ed-themes">
               {THEMES.map((t) => (
-                <button key={t.id} className={doc.theme.id === t.id ? 'on' : ''} onClick={() => pickTheme(t)} title={t.desc}>
+                <button key={t.id} className={eff.id === t.id ? 'on' : ''} onClick={() => pickTheme(t)} title={t.desc}>
                   <HtmlSlide theme={{ id: t.id }} slide={{ layout: 'idea', f: { title: 'Aa' } }} /><span>{t.name}</span>
                 </button>
               ))}
@@ -185,18 +198,18 @@ export default function Editor() {
             <h4><Palette size={14} /> Colores</h4>
             <div className="ed-colors">
               {[['bg', 'Fondo'], ['ink', 'Texto'], ['accent', 'Acento']].map(([k, l]) => (
-                <label key={k}><input type="color" value={doc.theme[k]} onChange={(e) => setTheme({ [k]: e.target.value })} /><span>{l}</span></label>
+                <label key={k}><input type="color" value={eff[k]} onChange={(e) => setTheme({ [k]: e.target.value })} /><span>{l}</span></label>
               ))}
             </div>
             <h4><Type size={14} /> Fuentes</h4>
             {[['display', 'Títulos'], ['body', 'Texto']].map(([k, l]) => (
               <label key={k} className="ed-field"><span>{l}</span>
-                <select className="text-input" value={doc.theme[k]} onChange={(e) => setTheme({ [k]: e.target.value })} style={{ fontFamily: FONTS[doc.theme[k]] }}>
+                <select className="text-input" value={eff[k]} onChange={(e) => setTheme({ [k]: e.target.value })} style={{ fontFamily: FONTS[eff[k]] }}>
                   {Object.keys(FONTS).map((f) => <option key={f} value={f}>{f}</option>)}
                 </select>
               </label>
             ))}
-            <button className="link-btn small" onClick={() => pickTheme(themeById(doc.theme.id))}>Restablecer colores del tema</button>
+            <button className="link-btn small" onClick={() => pickTheme(themeById(eff.id))}>Restablecer colores del tema</button>
           </div>
         )}
 
@@ -207,7 +220,13 @@ export default function Editor() {
                 {Object.entries(LAYOUTS).map(([k, l]) => <option key={k} value={k}>{l.name}</option>)}
               </select>
             </label>
+            <p className="small muted">También puedes hacer clic en cualquier texto de la diapositiva y escribir encima.</p>
             {LAYOUTS[cur.layout].fields.map(([k, label, type]) => <Field key={`${cur.id}-${k}`} k={k} label={label} type={type} value={cur.f?.[k]} onChange={(v) => setField(k, v)} />)}
+            {cur.layout === 'imagen' && cur.f?.img && (
+              <label className="ed-field"><span>Zoom de la imagen · arrástrala en la diapositiva para encuadrarla</span>
+                <input type="range" min="1" max="2.5" step="0.05" value={cur.f.imgZoom || 1} onChange={(e) => setField('imgZoom', +e.target.value)} />
+              </label>
+            )}
             <label className="ed-field ed-notes"><span>Guion para el teleprompter</span>
               <textarea className="text-input" rows={6} value={d.notes[sel] || ''} onChange={(e) => setNote(e.target.value)} placeholder="Lo que dirás en esta diapositiva…" />
             </label>

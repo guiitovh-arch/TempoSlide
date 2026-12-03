@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, Wand2 } from 'lucide-react';
+import { User, FolderOpen, Sparkles, LogOut, Home, History, Timer, Clock, Layers, Repeat, GraduationCap, Gauge, CalendarDays, CalendarRange, Users, LayoutGrid, Wand2, Plus } from 'lucide-react';
 import { fmt, markedTimes } from './lib.js';
 import { listDecks, listLocalDecks, createDeck, updateDeck, importLocalDecks, clearPdfCache, retryPendingAudio, pendingAudioCount } from './store.js';
 import { supabase, useAuth, userName, userPrefs, PLAN } from './supabase.js';
@@ -52,6 +52,7 @@ export function AppNav() {
     <>
       <aside className="side-nav">
         <Logo to="/app" />
+        <Link to="/app/crear" className="btn primary side-new"><Plus size={16} /> Nueva presentación</Link>
         <nav className="side-links">
           {MAIN_LINKS.map(link)}
           <span className="side-label">Organizar</span>

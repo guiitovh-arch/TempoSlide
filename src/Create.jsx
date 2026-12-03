@@ -142,13 +142,6 @@ export default function Create() {
             <h1>Elige una plantilla</h1>
             <p className="muted">Cuéntanos de qué va tu charla y la generamos con su guion para el teleprompter. Solo o en grupo.</p>
           </div>
-          <div className="create-filters">
-            <label className="search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" aria-label="Buscar plantilla" /></label>
-            {tab !== 'tempo' && <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría">
-              <option value="">Todas las categorías ({TEMPLATES.length})</option>
-              {CATS.map((c) => <option key={c} value={c}>{c} ({TEMPLATES.filter((t) => t.category === c).length})</option>)}
-            </select>}
-          </div>
         </div>
         {drafts.length > 0 && (
           <div className="card drafts">
@@ -156,8 +149,17 @@ export default function Create() {
             <ul>{drafts.map((d) => <li key={d.id}><Link to={`/app/crear/${d.id}`}>{d.title}</Link> <small className="muted">{d.members.length} miembro{d.members.length === 1 ? '' : 's'} · {d._rows.length} aporte{d._rows.length === 1 ? '' : 's'}{d.isOwner ? ' · organizas tú' : ''}</small></li>)}</ul>
           </div>
         )}
-        <div className="seg">
-          {[['todas', 'Todas'], ['tempo', 'Editables'], ['comunidad', 'Comunidad']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+        <div className="create-bar">
+          <div className="seg">
+            {[['todas', 'Todas'], ['tempo', 'Editables'], ['comunidad', 'Comunidad']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+          </div>
+          <div className="create-filters">
+            <label className="search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" aria-label="Buscar plantilla" /></label>
+            {tab !== 'tempo' && <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoría">
+              <option value="">Todas las categorías ({TEMPLATES.length})</option>
+              {CATS.map((c) => <option key={c} value={c}>{c} ({TEMPLATES.filter((t) => t.category === c).length})</option>)}
+            </select>}
+          </div>
         </div>
         {themes.length + shown.length === 0 ? <p className="card muted">No hay plantillas con esa búsqueda.</p> : (
           <div className="tpl-grid">

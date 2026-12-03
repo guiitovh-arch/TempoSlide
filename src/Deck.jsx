@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Play, ScrollText, Wand2, Gauge, EyeOff, Share2, Lock, Pencil } from 'lucide-react';
+import { Play, ScrollText, Wand2, Gauge, EyeOff, Share2, Lock, Pencil, Users, X } from 'lucide-react';
 import { fmt, deckSlides, manualPlans, requiredPpm, deckPpm, ppmHint, cleanPlanInput, parsePlan, perSlide, cuts } from './lib.js';
 import { getDeck, updateDeck, deleteSession, subscribeDeck, assignPresenter } from './store.js';
 import { useAuth } from './supabase.js';
@@ -33,6 +34,8 @@ export default function Deck() {
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
   const [share, setShare] = useState(false);
+  const [cast, setCast] = useState(false); // ventana de Reparto
+  useEffect(() => { if (!cast) return; const k = (e) => e.key === 'Escape' && setCast(false); document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [cast]);
   const [filter, setFilter] = useState('all');
   const [picked, setPicked] = useState(new Set());
   const [warn, setWarn] = useState(null); // { idx, name }: otro miembro cambió la nota que estás editando
@@ -161,12 +164,23 @@ export default function Deck() {
         </section>
 
         {err && <p className="notice" role="alert">{err}</p>}
-        <PresentersPanel deck={deck} slides={slides} onChanged={reload} />
-
         <div className="row between slides-head">
           <h2 className="left">Diapositiva a diapositiva</h2>
-          <PresenterFilter deck={deck} value={filter} onChange={setFilter} />
+          <div className="row">
+            <PresenterFilter deck={deck} value={filter} onChange={setFilter} />
+            <button className="btn ghost small cast-btn" onClick={() => setCast(true)}>
+              <Users size={14} /> Reparto
+              {deck.presenters.length > 0 && <span className="cast-dots">{deck.presenters.slice(0, 4).map((p) => <i key={p.id} style={{ background: presenterColor(deck, p.id) }} title={p.name}>{initials(p.name)}</i>)}{deck.presenters.length > 4 && <i>+{deck.presenters.length - 4}</i>}</span>}
+            </button>
+          </div>
         </div>
+        {cast && createPortal(
+          <div className="modal-bg" onClick={() => setCast(false)}>
+            <div className="cast-modal" role="dialog" aria-modal="true" aria-label="Reparto" onClick={(e) => e.stopPropagation()}>
+              <button className="icon-btn tpl-close" onClick={() => setCast(false)} aria-label="Cerrar"><X size={16} /></button>
+              <PresentersPanel deck={deck} slides={slides} onChanged={reload} />
+            </div>
+          </div>, document.body)}
         {picked.size > 0 && deck.presenters.length > 0 && (
           <div className="assign-bar card">
             <b>{picked.size} seleccionada{picked.size > 1 ? 's' : ''}</b>
