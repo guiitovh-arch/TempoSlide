@@ -68,7 +68,7 @@ export default function Deck() {
     if (deck?.isOwner && count && (deck.slideCount !== count || (deck._rows && deck._rows.length < count))) save({ slideCount: count, notes: Array.from({ length: count }, (_, i) => deck.notes[i] || '') });
   }, [deck?.id, count]);
 
-  if (!deck) return <div className="app"><AppNav /><main className="wrap"><p className="muted">Cargando…</p></main></div>;
+  if (!deck || !auth.ready) return <div className="app"><AppNav /><main className="wrap"><p className="muted">Cargando…</p></main></div>;
 
   const slides = count ? deckSlides(deck, count) : [];
   const plan = slides.map((s) => s.plan);

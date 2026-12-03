@@ -13,7 +13,8 @@ function UserMenu() {
   const { ready, enabled, user } = useAuth();
   const nav = useNavigate();
   const [count, setCount] = useState(null);
-  if (!ready || !enabled) return null;
+  if (!ready) return <span className="account account-ph" aria-hidden="true" />;
+  if (!enabled) return null;
   if (!user) return <Link to="/login" className="btn ghost small">Entrar</Link>;
   const close = (e) => e.currentTarget.closest('details')?.removeAttribute('open');
   return (

@@ -20,7 +20,7 @@ export function ThemeToggle() {
 // Logo A2 · diapositiva-cronómetro (SVG, igual en todos los sistemas). public/favicon.svg es el mismo dibujo.
 export const LogoMark = ({ size = 32 }) => { const g = useId(); return (
   <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className="logo-mark">
-    <defs><linearGradient id={g} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3D1E39" /><stop offset="1" stopColor="#FF8A72" /></linearGradient></defs>
+    <defs><linearGradient id={g} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#382442" /><stop offset="1" stopColor="#F44F62" /></linearGradient></defs>
     <rect width="64" height="64" rx="16" fill={`url(#${g})`} />
     <rect x="27" y="10" width="10" height="4.5" rx="2.25" fill="#fff" />
     <rect x="30.5" y="13" width="3" height="6" fill="#fff" />
@@ -123,7 +123,7 @@ const LANDING_LINKS = [
 // Un solo botón de entrada: con sesión (o sin cuentas activadas) lleva a la app; sin sesión, al login.
 export function EnterButton() {
   const { ready, enabled, user } = useAuth();
-  return <Link to={!ready || user || !enabled ? '/app' : '/login'} className="btn coral">{user ? 'Ir a la app' : 'Entrar'}</Link>;
+  return <Link to={!ready || user || !enabled ? '/app' : '/login'} className="btn coral">{user ? 'Abrir app' : 'Entrar'}</Link>;
 }
 
 // Menú lateral en pantallas estrechas (las mismas secciones que la barra).

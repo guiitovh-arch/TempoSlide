@@ -143,12 +143,6 @@ export default function Create() {
             <p className="muted">Cuéntanos de qué va tu charla y la generamos con su guion para el teleprompter. Solo o en grupo.</p>
           </div>
         </div>
-        {drafts.length > 0 && (
-          <div className="card drafts">
-            <h3><Users size={16} /> En grupo, en marcha</h3>
-            <ul>{drafts.map((d) => <li key={d.id}><Link to={`/app/crear/${d.id}`}>{d.title}</Link> <small className="muted">{d.members.length} miembro{d.members.length === 1 ? '' : 's'} · {d._rows.length} aporte{d._rows.length === 1 ? '' : 's'}{d.isOwner ? ' · organizas tú' : ''}</small></li>)}</ul>
-          </div>
-        )}
         <div className="create-bar">
           <div className="seg">
             {[['todas', 'Todas'], ['tempo', 'Editables'], ['comunidad', 'Comunidad']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
@@ -175,6 +169,12 @@ export default function Create() {
                 <span className="tpl-meta"><b>{t.title}</b><small>{t.category}</small></span>
               </button>
             ))}
+          </div>
+        )}
+        {drafts.length > 0 && (
+          <div className="card drafts">
+            <h3><Users size={16} /> En grupo, en marcha</h3>
+            <ul>{drafts.map((d) => <li key={d.id}><Link to={`/app/crear/${d.id}`}>{d.title}</Link> <small className="muted">{d.members.length} miembro{d.members.length === 1 ? '' : 's'} · {d._rows.length} aporte{d._rows.length === 1 ? '' : 's'}{d.isOwner ? ' · organizas tú' : ''}</small></li>)}</ul>
           </div>
         )}
       </main>

@@ -7,7 +7,7 @@ import { useAuth } from './supabase.js';
 import { fmt, requiredPpm } from './lib.js';
 import { createInvite, invitePresenter, listInvites, revokeInvite, acceptInvite, memberEmails, removeMember, addPresenter, updatePresenter, deletePresenter } from './store.js';
 
-const COLORS = ['#7c3ec3', '#ff795f', '#397449', '#d08a17', '#175bcc', '#c43c32', '#0f8b8d', '#b5487b'];
+const COLORS = ['#7c3ec3', '#F44F62', '#397449', '#d08a17', '#175bcc', '#c43c32', '#0f8b8d', '#b5487b'];
 export const presenterColor = (deck, id) => COLORS[Math.max(0, deck.presenters.findIndex((p) => p.id === id)) % COLORS.length];
 export const initials = (name = '') => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 export const presenterName = (deck, id) => deck.presenters.find((p) => p.id === id)?.name;
