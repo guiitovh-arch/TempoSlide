@@ -104,7 +104,7 @@ export default function Deck() {
             )}
             <span className="muted small saved">{saved}</span>
             <Link className="btn ghost" to={`/present/${id}?prompter=1`}><ScrollText size={16} /> <span className="hide-sm">Ensayar con teleprompter</span></Link>
-            {deck.doc && deck.isOwner && <Link className="btn ghost" to={`/app/editor/${id}`}><Pencil size={16} /> Editar diapositivas</Link>}
+            {deck.doc && deck.isOwner && <Link className="btn ghost" to={`/app/editor/${id}`}><Pencil size={16} /> <span className="hide-sm">Editar diapositivas</span></Link>}
             <Link className="btn coral" to={`/present/${id}`}><Play size={16} /> Presentar</Link>
             <DeckMenu deck={deck} onDuplicated={(c) => nav(`/app/deck/${c.id}`)} onDeleted={() => nav('/app')} onChanged={() => window.location.reload()} />
           </div>

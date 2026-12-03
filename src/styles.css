@@ -955,3 +955,9 @@ h4.mt { margin: 6px 0 0; font-family: var(--display); }
 #root, .app > main.wrap { display: flow-root; } /* el margen de "Cargando…" no colapsa: el panel no salta al llegar el contenido */
 .account-ph { display: inline-block; width: 71px; height: 40px; } /* hueco del menú de cuenta mientras se lee la sesión */
 .nav > .row .btn.coral { min-width: 7.2em; justify-content: center; }
+@media (max-width: 640px) { /* título en su fila y botones de icono en otra: la fila no se reacomoda al cambiar la fuente */
+  .deck-title-row.full .title-input { flex-basis: 100%; }
+  .deck-title-row.full .saved { margin-right: auto; }
+  .deck-title-row.full > * { flex-shrink: 0; white-space: nowrap; }
+  .deck-title-row.full .share-lbl { display: none; }
+}
